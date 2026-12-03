@@ -1,0 +1,90 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..f2c6359 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,19 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++
++        param_names: dict[str, list[Parameter]] = {}
++        for param in self.params:
++            param_names.setdefault(param.name, []).append(param)
++
++        for param in self.params:
++            if isinstance(param, Option):
++                for name in param.requires:
++                    if len(param_names.get(name, ())) != 1:
++                        raise TypeError(
++                            f"Required parameter {name!r} must identify exactly one "
++                            "parameter on the command."
++                        )
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1401,6 +1414,36 @@ class Command:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+         """
++        for param in self.params:
++            if not isinstance(param, Option) or not param.requires:
++                continue
++
++            source = ctx.get_parameter_source(param.name)
++            if source not in (
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++                ParameterSource.PROMPT,
++            ):
++                continue
++
++            for name in param.requires:
++                required_param = next(p for p in self.params if p.name == name)
++                required_source = ctx.get_parameter_source(name)
++                if (
++                    ctx.params.get(name) is None
++                    or required_source
++                    not in (
++                        ParameterSource.COMMANDLINE,
++                        ParameterSource.ENVIRONMENT,
++                        ParameterSource.PROMPT,
++                    )
++                ):
++                    raise MissingParameter(
++                        f"'{name}' is required when '{param.name}' is provided.",
++                        ctx=ctx,
++                        param=required_param,
++                    )
++
+         if self.deprecated:
+             message = _(
+                 "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+@@ -2999,6 +3042,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        requires: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3012,6 +3056,20 @@ class Option(Parameter):
+ 
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
++        if requires is None:
++            self.requires: tuple[str, ...] = ()
++        elif isinstance(requires, str):
++            self.requires = (requires,)
++        elif isinstance(requires, cabc.Sequence):
++            if not all(isinstance(name, str) for name in requires):
++                raise TypeError("requires must contain only strings.")
++            self.requires = tuple(requires)
++        else:
++            raise TypeError("requires must be a string or a sequence of strings.")
++
++        if any(not name for name in self.requires):
++            raise ValueError("requires parameter names cannot be empty.")
++
+         if prompt is True:
+             if not self.name:
+                 raise TypeError("'name' is required with 'prompt=True'.")

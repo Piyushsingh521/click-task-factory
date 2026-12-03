@@ -1,0 +1,163 @@
+{
+  "slug": "conditional-option-requirements",
+  "axis": "parameter-dependencies",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "An option may declare requires as a string or a sequence of parameter-name strings. The declaration applies to that option on its command; it does not implicitly apply to other commands.",
+      "tests": [
+        "/tests/test_feature.py::test_requires_string_reports_missing_parameter_as_usage_error",
+        "/tests/test_feature.py::test_string_requirement_is_satisfied_by_command_line_value",
+        "/tests/test_feature.py::test_sequence_reports_first_missing_dependency_in_declared_order",
+        "/tests/test_feature.py::test_non_string_member_in_requirement_sequence_is_rejected",
+        "/tests/test_feature.py::test_empty_requirement_name_is_rejected",
+        "/tests/test_feature.py::test_unknown_requirement_name_is_rejected_when_command_is_constructed",
+        "/tests/test_feature.py::test_empty_requirement_sequence_has_no_effect"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "A declaring option activates its requirements when its resolved value was supplied from the command line, an environment variable, or a prompt. A value supplied only by a parameter default does not activate requirements. A required parameter satisfies a dependency only when its resolved value is not None and its value source is not the default.",
+      "tests": [
+        "/tests/test_feature.py::test_default_declaring_option_does_not_activate_requirement",
+        "/tests/test_feature.py::test_default_dependency_value_does_not_satisfy_requirement",
+        "/tests/test_feature.py::test_environment_variable_source_activates_requirement",
+        "/tests/test_feature.py::test_environment_variable_dependency_satisfies_requirement",
+        "/tests/test_feature.py::test_prompted_source_activates_requirement"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "For each activated option, every named dependency must be satisfied. If more than one dependency is missing, report the first missing dependency in the order declared; if multiple declaring options activate, check them in command parameter order.",
+      "tests": [
+        "/tests/test_feature.py::test_sequence_reports_first_missing_dependency_in_declared_order",
+        "/tests/test_feature.py::test_active_declaring_options_are_checked_in_parameter_order"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "A missing dependency raises click.MissingParameter with the missing parameter as its param and the current command context as its ctx. Its message is \"'<missing-name>' is required when '<declaring-name>' is provided.\", using parameter names rather than option spellings.",
+      "tests": [
+        "/tests/test_feature.py::test_requires_string_reports_missing_parameter_as_usage_error",
+        "/tests/test_feature.py::test_missing_dependency_exposes_parameter_and_context",
+        "/tests/test_feature.py::test_default_dependency_value_does_not_satisfy_requirement",
+        "/tests/test_feature.py::test_environment_variable_source_activates_requirement",
+        "/tests/test_feature.py::test_prompted_source_activates_requirement",
+        "/tests/test_feature.py::test_sequence_reports_first_missing_dependency_in_declared_order",
+        "/tests/test_feature.py::test_active_declaring_options_are_checked_in_parameter_order"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "For CLI invocation, a dependency violation is rendered as a Click usage error and exits with status 2. Successful invocation exits with status 0. These behaviors do not change other CLI exit codes.",
+      "tests": [
+        "/tests/test_feature.py::test_requires_string_reports_missing_parameter_as_usage_error",
+        "/tests/test_feature.py::test_string_requirement_is_satisfied_by_command_line_value",
+        "/tests/test_feature.py::test_environment_variable_source_activates_requirement",
+        "/tests/test_feature.py::test_environment_variable_dependency_satisfies_requirement",
+        "/tests/test_feature.py::test_prompted_source_activates_requirement"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "behavior": "The --help behavior is unchanged: it exits with status 0, displays no dependency-specific text, and does not enforce dependencies.",
+      "tests": [
+        "/tests/test_feature.py::test_help_is_unchanged_and_does_not_enforce_requirements"
+      ]
+    }
+  ],
+  "gates_file": "evidence/runs/generation-1796250429875161700/01-parameter-dependencies/attempt-04/gates.json",
+  "duration_seconds": 477.846,
+  "gates": [
+    {
+      "mode": "nop",
+      "reward": 0.0,
+      "duration_seconds": 77.711,
+      "counts": {
+        "feature": {
+          "passed": 0,
+          "total": 15
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    {
+      "mode": "oracle",
+      "reward": 1.0,
+      "duration_seconds": 70.311,
+      "counts": {
+        "feature": {
+          "passed": 15,
+          "total": 15
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.9333333333333333,
+      "duration_seconds": 69.952,
+      "counts": {
+        "feature": {
+          "passed": 14,
+          "total": 15
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.9333333333333333,
+      "duration_seconds": 70.311,
+      "counts": {
+        "feature": {
+          "passed": 14,
+          "total": 15
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.8666666666666667,
+      "duration_seconds": 69.649,
+      "counts": {
+        "feature": {
+          "passed": 13,
+          "total": 15
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.5333333333333333,
+      "duration_seconds": 69.749,
+      "counts": {
+        "feature": {
+          "passed": 8,
+          "total": 15
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    }
+  ]
+}

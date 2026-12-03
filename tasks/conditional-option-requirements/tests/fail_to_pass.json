@@ -1,0 +1,104 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_string_reports_missing_parameter_as_usage_error",
+    "requirements": [
+      "REQ-1",
+      "REQ-4",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_missing_dependency_exposes_parameter_and_context",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_string_requirement_is_satisfied_by_command_line_value",
+    "requirements": [
+      "REQ-1",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_declaring_option_does_not_activate_requirement",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_dependency_value_does_not_satisfy_requirement",
+    "requirements": [
+      "REQ-2",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_environment_variable_source_activates_requirement",
+    "requirements": [
+      "REQ-2",
+      "REQ-4",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_environment_variable_dependency_satisfies_requirement",
+    "requirements": [
+      "REQ-2",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_prompted_source_activates_requirement",
+    "requirements": [
+      "REQ-2",
+      "REQ-4",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_sequence_reports_first_missing_dependency_in_declared_order",
+    "requirements": [
+      "REQ-1",
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_active_declaring_options_are_checked_in_parameter_order",
+    "requirements": [
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_non_string_member_in_requirement_sequence_is_rejected",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_empty_requirement_name_is_rejected",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_unknown_requirement_name_is_rejected_when_command_is_constructed",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_empty_requirement_sequence_has_no_effect",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_is_unchanged_and_does_not_enforce_requirements",
+    "requirements": [
+      "REQ-6"
+    ]
+  }
+]
