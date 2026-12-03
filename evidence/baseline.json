@@ -1,0 +1,112 @@
+{
+  "phase": 0,
+  "status": "passed",
+  "recorded_on": "2026-12-02",
+  "versions": {
+    "host": "Windows",
+    "python": "3.13.9",
+    "git": "2.55.0.windows.3",
+    "harbor": "0.25.0",
+    "litellm": "1.111.1",
+    "docker_client": "29.9.3",
+    "docker_compose": "v5.7.1",
+    "docker_server": "29.9.3"
+  },
+  "harbor": {
+    "schema_file": "evidence/harbor-task-schema.json",
+    "schema_sha256": "6c5bf145cb5313ff8b2450af2a9db87b107df99cb14b1952630ca407b671523b",
+    "schema_title": "TaskConfig",
+    "schema_top_level_properties": [
+      "schema_version",
+      "task",
+      "metadata",
+      "verifier",
+      "agent",
+      "environment",
+      "solution",
+      "source",
+      "multi_step_reward_strategy",
+      "steps",
+      "artifacts"
+    ],
+    "schema_required_top_level_properties": [],
+    "scaffold_version": "1.4",
+    "verifier_mode": "separate",
+    "scaffold_files": [
+      ".gitignore",
+      "README.md",
+      "environment/Dockerfile",
+      "instruction.md",
+      "solution/solve.sh",
+      "task.toml",
+      "tests/Dockerfile",
+      "tests/test.sh"
+    ],
+    "lint_findings": [],
+    "smoke": {
+      "init_exit": 0,
+      "lint_exit": 0,
+      "run_exit": 0,
+      "lf": {
+        "environment/Dockerfile": true,
+        "solution/solve.sh": true,
+        "tests/Dockerfile": true,
+        "tests/test.sh": true
+      },
+      "output_files": [
+        "result.json",
+        "phase0-smoke__XepTCYG/verifier/reward.txt"
+      ],
+      "reward_files": {
+        "reward.txt": "0.0"
+      },
+      "scratch_removed": true,
+      "diagnostic": null,
+      "target_os": "linux",
+      "expected_reward": 0.0,
+      "docker_volume_mounts_verified": true,
+      "container_lf_execution_verified": true,
+      "container_reward_paths_from_installed_runtime": [
+        "/logs/verifier/reward.txt",
+        "/logs/verifier/reward.json"
+      ],
+      "host_reward_paths_from_installed_runtime": [
+        "<trial_dir>/verifier/reward.txt",
+        "<trial_dir>/verifier/reward.json"
+      ]
+    }
+  },
+  "repository": {
+    "url": "https://github.com/pallets/click.git",
+    "local_path": "vendor/click",
+    "tag": "8.5.1",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "revision_verified_against": "https://github.com/pallets/click/releases/tag/8.5.1",
+    "commit_url": "https://github.com/pallets/click/commit/cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "license": "BSD-3-Clause",
+    "checkout_verified": true,
+    "checkout_clean": true,
+    "clone_diagnostic": null
+  },
+  "docker": {
+    "preflight_exit": 0,
+    "preflight_diagnostic": null,
+    "dockerfile": "Dockerfile.baseline",
+    "image_built": true,
+    "image_tag": "innodata-click-baseline:cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "pytest": {
+    "status": "passed",
+    "exit_code": 0,
+    "network_mode": "none",
+    "log_file": "evidence/runs/click-pytest.txt",
+    "duration_seconds": 17.39,
+    "counts": {
+      "passed": 2434,
+      "failed": 0,
+      "skipped": 24,
+      "deselected": 31000,
+      "xfailed": 1
+    }
+  }
+}

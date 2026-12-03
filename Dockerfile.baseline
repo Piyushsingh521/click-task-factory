@@ -1,0 +1,14 @@
+FROM python:3.13.9-slim
+
+ARG BASE_COMMIT
+LABEL org.opencontainers.image.source="https://github.com/pallets/click" \
+      org.opencontainers.image.revision="${BASE_COMMIT}" \
+      org.opencontainers.image.licenses="BSD-3-Clause"
+
+RUN apt-get update && apt-get install -y --no-install-recommends less && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . .
+RUN python -m pip install --no-cache-dir -e . pytest==8.4.2
+
+CMD ["python", "-m", "pytest", "-ra"]

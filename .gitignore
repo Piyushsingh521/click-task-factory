@@ -1,0 +1,7 @@
+/vendor/
+/evidence/runs/
+/problem statement/
+rejected/**/upstream.tar
+.env
+__pycache__/
+.pytest_cache/
