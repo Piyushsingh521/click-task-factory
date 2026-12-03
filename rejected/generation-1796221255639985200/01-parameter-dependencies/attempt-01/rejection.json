@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 1,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "ProviderRateLimitError",
+    "message": "spec: Groq rejected this request as too large for the project's token limit."
+  },
+  "duration_seconds": 21.055,
+  "evidence": "evidence/runs/generation-1796221255639985200/01-parameter-dependencies/attempt-01"
+}

@@ -1,0 +1,12 @@
+{
+  "axis": "input-sources",
+  "attempt": 1,
+  "max_retries": 4,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Feature manifest must cover exactly the locked requirements"
+  },
+  "duration_seconds": 65.635,
+  "evidence": "evidence/runs/generation-1796295393315764300/01-input-sources/attempt-01"
+}

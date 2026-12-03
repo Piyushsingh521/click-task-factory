@@ -1,0 +1,4 @@
+[
+  "tests/test_defaults.py::test_shared_param_prefers_first_default",
+  "/tests/test_feature.py::test_legacy_envvar_list_uses_first_nonempty_value"
+]

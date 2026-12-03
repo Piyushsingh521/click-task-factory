@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 1,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Generated tests must use public API"
+  },
+  "duration_seconds": 243.775,
+  "evidence": "evidence/runs/generation-1796231681074437000/01-parameter-dependencies/attempt-01"
+}

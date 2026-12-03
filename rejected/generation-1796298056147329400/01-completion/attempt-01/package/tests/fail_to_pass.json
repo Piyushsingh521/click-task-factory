@@ -1,0 +1,46 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_default_limit_is_none_and_completion_is_uncapped",
+    "requirements": [
+      "REQ-1",
+      "REQ-2",
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_positive_limit_keeps_first_items_in_order_without_deduplicating",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_limit_above_candidate_count_and_empty_candidates",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_invalid_limits_raise_value_error",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_capped_complete_does_not_truncate_get_completions",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_shell_completion_instruction_return_codes_and_invalid_configuration",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_output_is_unchanged_by_completion_limit_configuration",
+    "requirements": [
+      "REQ-5"
+    ]
+  }
+]

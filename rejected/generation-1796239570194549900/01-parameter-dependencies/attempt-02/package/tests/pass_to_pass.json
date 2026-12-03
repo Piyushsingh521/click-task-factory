@@ -1,0 +1,7 @@
+[
+  "tests/test_arguments.py::test_required_argument",
+  "tests/test_defaults.py::test_shared_param_prefers_first_default",
+  "tests/test_options.py::test_good_defaults_for_multiple",
+  "/tests/test_feature.py::test_legacy_plain_option_roundtrip",
+  "/tests/test_feature.py::test_legacy_envvar_first_nonempty"
+]

@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 2,
+  "max_retries": 3,
+  "reason": {
+    "stage": "mutants",
+    "exception_type": "ValueError",
+    "message": "Mutant references an unknown requirement"
+  },
+  "duration_seconds": 104.004,
+  "evidence": "evidence/runs/generation-1796238236933672900/01-parameter-dependencies/attempt-02"
+}

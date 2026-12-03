@@ -1,0 +1,31 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 4,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "oracle",
+    "reward": 0.4,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "AssertionError": 6
+    },
+    "failing_cases": [
+      "/tests/test_feature.py::test_requires_reports_missing_dependency_before_callback",
+      "/tests/test_feature.py::test_requires_accepts_all_dependencies_when_supplied",
+      "/tests/test_feature.py::test_requires_reports_first_missing_dependency_in_sequence",
+      "/tests/test_feature.py::test_requires_counts_environment_supplied_dependency",
+      "/tests/test_feature.py::test_requires_counts_default_map_supplied_dependency",
+      "/tests/test_feature.py::test_requires_counts_non_default_source_even_when_value_equals_default"
+    ],
+    "stdout_tail": "argument.\\n\" = <Result SystemExit(2)>.output\n_____________ test_requires_counts_environment_supplied_dependency _____________\n/tests/test_feature.py:78: in test_requires_counts_environment_supplied_dependency\n    assert result.exit_code == 0\nE   assert 2 == 0\nE    +  where 2 = <Result SystemExit(2)>.exit_code\n_____________ test_requires_counts_default_map_supplied_dependency _____________\n/tests/test_feature.py:94: in test_requires_counts_default_map_supplied_dependency\n    assert result.exit_code == 0\nE   assert 2 == 0\nE    +  where 2 = <Result SystemExit(2)>.exit_code\n____ test_requires_counts_non_default_source_even_when_value_equals_default ____\n/tests/test_feature.py:108: in test_requires_counts_non_default_source_even_when_value_equals_default\n    assert result.exit_code == 0\nE   assert 2 == 0\nE    +  where 2 = <Result SystemExit(2)>.exit_code\n=========================== short test summary info ============================\nFAILED ::test_requires_reports_missing_dependency_before_callback - assert \"E...\nFAILED ::test_requires_accepts_all_dependencies_when_supplied - assert 2 == 0\nFAILED ::test_requires_reports_first_missing_dependency_in_sequence - assert ...\nFAILED ::test_requires_counts_environment_supplied_dependency - assert 2 == 0\nFAILED ::test_requires_counts_default_map_supplied_dependency - assert 2 == 0\nFAILED ::test_requires_counts_non_default_source_even_when_value_equals_default\n========================= 6 failed, 19 passed in 0.75s =========================\n",
+    "observed": {
+      "nop": 0.0,
+      "oracle": 0.4
+    },
+    "message": "oracle: unexpected reward 0.4"
+  },
+  "duration_seconds": 198.375,
+  "evidence": "evidence/runs/generation-1796246156935410600/01-parameter-dependencies/attempt-04"
+}

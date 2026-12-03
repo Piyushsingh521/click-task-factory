@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 3,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "ProviderRateLimitError",
+    "message": "spec: Groq still returned HTTP 429 after 4 attempts. Check the project's token and request quotas."
+  },
+  "duration_seconds": 169.247,
+  "evidence": "evidence/runs/generation-1796156414274348500/01-parameter-dependencies/attempt-01"
+}

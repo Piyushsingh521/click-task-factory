@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 1,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Generated tests must define at least one test_ function"
+  },
+  "duration_seconds": 41.915,
+  "evidence": "evidence/runs/generation-1796190934404882200/01-parameter-dependencies/attempt-01"
+}

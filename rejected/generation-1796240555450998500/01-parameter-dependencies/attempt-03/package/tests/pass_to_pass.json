@@ -1,0 +1,6 @@
+[
+  "tests/test_options.py::test_good_defaults_for_multiple",
+  "tests/test_basic.py::test_param_named_help",
+  "tests/test_arguments.py::test_required_argument",
+  "/tests/test_feature.py::test_legacy_option_without_requires_runs"
+]

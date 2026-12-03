@@ -1,0 +1,22 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 3,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "nop",
+    "reward": 0.0,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "AssertionError": 19
+    },
+    "observed": {
+      "nop": 0.0,
+      "oracle": 0.0
+    },
+    "message": "nop: missing cases or regression failure"
+  },
+  "duration_seconds": 249.417,
+  "evidence": "evidence/runs/generation-1796240555450998500/01-parameter-dependencies/attempt-03"
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_option_requires_default_none",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_argument_rejects_requires_keyword",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_option_decorator_forwards_requires",
+    "requirements": [
+      "REQ-1",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_rejects_str_and_bytes",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_rejects_nonstr_items",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_uses_param_names_not_flags",
+    "requirements": [
+      "REQ-2",
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_ignored_when_option_not_supplied",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_valued_option_does_not_trigger",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_envvar_supplied_dependency_satisfies",
+    "requirements": [
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_valued_dependency_is_missing",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_argument_dependency_name_in_message",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_message_uses_first_flags",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_check_runs_after_eager_callback_before_command",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_unknown_dependency_raises_runtime_error",
+    "requirements": [
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_unknown_dependency_unchecked_when_unsupplied",
+    "requirements": [
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_first_missing_dependency_reported",
+    "requirements": [
+      "REQ-7"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_not_transitive",
+    "requirements": [
+      "REQ-8"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_usage_error_exit_code_and_output",
+    "requirements": [
+      "REQ-9"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_successful_invocation_exit_zero",
+    "requirements": [
+      "REQ-9"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_runtime_error_not_converted_to_exit_code",
+    "requirements": [
+      "REQ-9"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_unchanged_with_requires",
+    "requirements": [
+      "REQ-10"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_empty_requires_is_noop",
+    "requirements": [
+      "REQ-3"
+    ]
+  }
+]

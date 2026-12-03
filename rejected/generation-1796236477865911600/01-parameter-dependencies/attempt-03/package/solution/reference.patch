@@ -1,0 +1,59 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..72fac1b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        requires: t.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1395,6 +1396,32 @@ class Command:
+ 
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
++
++        all_params = self.get_params(ctx)
++        for opt in all_params:
++            if not isinstance(opt, Option) or not opt.requires:
++                continue
++            if ctx.get_parameter_source(opt.name) not in (
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++            ):
++                continue
++            for dep_name in opt.requires:
++                dep = next((p for p in all_params if p.name == dep_name), None)
++                if dep is None:
++                    raise RuntimeError(
++                        f"Option '{opt.name}' requires unknown parameter '{dep_name}'."
++                    )
++                if ctx.get_parameter_source(dep_name) not in (
++                    ParameterSource.COMMANDLINE,
++                    ParameterSource.ENVIRONMENT,
++                ):
++                    dep_label = dep.opts[0] if dep.opts else dep.name
++                    opt_label = opt.opts[0] if opt.opts else opt.name
++                    raise UsageError(
++                        f"Option '{opt_label}' requires '{dep_label}'.", ctx=ctx
++                    )
++
+         return args
+ 
+     def invoke(self, ctx: Context) -> t.Any:
+@@ -3053,6 +3080,13 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        if requires is None:
++            requires = ()
++        if isinstance(requires, (str, bytes)) or not all(
++            isinstance(r, str) for r in requires
++        ):
++            raise TypeError("'requires' must be a sequence of parameter names (str).")
++        self.requires: tuple[str, ...] = tuple(requires)
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

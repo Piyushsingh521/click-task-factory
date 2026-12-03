@@ -1,0 +1,40 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_envvar_merge_constructor_signature",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_envvar_merge_requires_multiple",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_envvar_merge_collects_nonempty_values_in_order",
+    "requirements": [
+      "REQ-3",
+      "REQ-4",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_envvar_merge_empty_sources_fall_back_and_whitespace_is_environment",
+    "requirements": [
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_envvar_merge_false_preserves_first_nonempty_behavior",
+    "requirements": [
+      "REQ-7"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_envvar_merge_conversion_errors_and_help_are_unchanged",
+    "requirements": [
+      "REQ-8"
+    ]
+  }
+]

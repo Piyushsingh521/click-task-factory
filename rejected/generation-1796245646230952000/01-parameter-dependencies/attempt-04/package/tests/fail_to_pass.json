@@ -1,0 +1,41 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_single_option_and_argument",
+    "requirements": [
+      "REQ-1",
+      "REQ-3",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_order_and_duplicate_names",
+    "requirements": [
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_parameter_sources",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_prompt_source_activates_option",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_construction_validation",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_cli_error_and_help_are_unchanged",
+    "requirements": [
+      "REQ-5"
+    ]
+  }
+]

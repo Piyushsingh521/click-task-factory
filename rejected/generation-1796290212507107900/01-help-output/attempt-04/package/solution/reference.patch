@@ -1,0 +1,60 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..bd8e13b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1800,6 +1800,55 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
++    def get_params(self, ctx: Context) -> list[Parameter]:
++        params = super().get_params(ctx)
++
++        if self.add_help_option:
++            help_all_option = getattr(self, "_help_all_option", None)
++
++            if help_all_option is None:
++                def show_help_all(
++                    ctx: Context, param: Parameter, value: bool
++                ) -> None:
++                    if value and not ctx.resilient_parsing:
++                        from .termui import echo
++
++                        formatter = ctx.make_formatter()
++                        ctx.command.format_help_all(ctx, formatter)  # type: ignore[attr-defined]
++                        echo(formatter.getvalue(), color=ctx.color)
++                        ctx.exit()
++
++                help_all_option = Option(
++                    ["--help-all"],
++                    is_flag=True,
++                    is_eager=True,
++                    expose_value=False,
++                    callback=show_help_all,
++                    help="Show help for the group and all commands.",
++                )
++                self._help_all_option = help_all_option
++
++            params.append(help_all_option)
++
++        return params
++
++    def format_help_all(self, ctx: Context, formatter: HelpFormatter) -> None:
++        """Write this group's help and the help for all descendant commands."""
++        self.format_help(ctx, formatter)
++
++        def format_descendants(group: Group, group_ctx: Context) -> None:
++            for name, command in group.commands.items():
++                command_ctx = Context(command, info_name=name, parent=group_ctx)
++                formatter.write(f"\nCommand: {command_ctx.command_path}\n")
++
++                with command_ctx:
++                    command.format_help(command_ctx, formatter)
++
++                    if isinstance(command, Group):
++                        format_descendants(command, command_ctx)
++
++        format_descendants(self, ctx)
++
+     def add_command(self, cmd: Command, name: str | None = None) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.

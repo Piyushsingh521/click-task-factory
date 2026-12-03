@@ -1,0 +1,5 @@
+[
+  "tests/test_options.py::test_missing_envvar_sequence",
+  "tests/test_arguments.py::test_nargs_envvar",
+  "/tests/test_feature.py::test_legacy_envvar_sequence_uses_first_nonempty_value"
+]

@@ -1,0 +1,132 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d34e449 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,19 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++        params_by_name: dict[str, list[Parameter]] = {}
++
++        for param in self.params:
++            if param.name is not None:
++                params_by_name.setdefault(param.name, []).append(param)
++
++        for param in self.params:
++            for required_name in param.requires:
++                if len(params_by_name.get(required_name, ())) != 1:
++                    raise ValueError(
++                        f"required parameter {required_name!r} for {param.name!r} "
++                        "must resolve to exactly one parameter on the command."
++                    )
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1411,6 +1424,32 @@ class Command:
+             echo(style(message, fg="red"), err=True)
+ 
+         if self.callback is not None:
++            explicitly_supplied = {
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++                ParameterSource.PROMPT,
++                ParameterSource.DEFAULT_MAP,
++            }
++
++            for param in self.params:
++                if ctx.get_parameter_source(param.name) not in explicitly_supplied:
++                    continue
++
++                for required_name in param.requires:
++                    target = next(
++                        target
++                        for target in self.params
++                        if target.name == required_name
++                    )
++
++                    if ctx.get_parameter_source(target.name) not in explicitly_supplied:
++                        raise MissingParameter(
++                            f"Missing required parameter '{required_name}' for "
++                            f"'{param.name}'.",
++                            ctx=ctx,
++                            param=target,
++                        )
++
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+@@ -2352,6 +2391,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        requires: cabc.Sequence[str] = (),
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2366,6 +2406,21 @@ class Parameter(ABC):
+             else:
+                 nargs = 1
+ 
++        if isinstance(requires, str) or not isinstance(requires, cabc.Sequence):
++            raise ValueError("requires must be a sequence of parameter names.")
++
++        requires = tuple(requires)
++
++        if any(not isinstance(name, str) or not name for name in requires):
++            raise ValueError("requires names must be non-empty strings.")
++
++        if len(set(requires)) != len(requires):
++            raise ValueError("requires names must be unique.")
++
++        if self.name in requires:
++            raise ValueError("a parameter cannot require itself.")
++
++        self.requires = requires
+         self.required = required
+         self.callback = callback
+         self.nargs = nargs
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..63b508d 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -322,7 +322,10 @@ def _param_memo(f: t.Callable[..., t.Any], param: Parameter) -> None:
+ 
+ 
+ def argument(
+-    *param_decls: str, cls: type[Argument] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Argument] | None = None,
++    requires: t.Sequence[str] = (),
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an argument to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Argument`; all keyword
+@@ -343,14 +346,17 @@ def argument(
+         cls = Argument
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        _param_memo(f, cls(param_decls, requires=requires, **attrs))
+         return f
+ 
+     return decorator
+ 
+ 
+ def option(
+-    *param_decls: str, cls: type[Option] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Option] | None = None,
++    requires: t.Sequence[str] = (),
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an option to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Option`; all keyword
+@@ -371,7 +377,7 @@ def option(
+         cls = Option
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        _param_memo(f, cls(param_decls, requires=requires, **attrs))
+         return f
+ 
+     return decorator

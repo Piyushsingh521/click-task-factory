@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 4,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "LLMError",
+    "message": "spec: provider call failed (APIError)."
+  },
+  "duration_seconds": 19.231,
+  "evidence": "evidence/runs/generation-1796243422711573200/01-parameter-dependencies/attempt-01"
+}

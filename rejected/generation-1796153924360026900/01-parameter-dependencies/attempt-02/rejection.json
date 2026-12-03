@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 2,
+  "max_retries": 3,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "SyntaxError",
+    "line": 1
+  },
+  "duration_seconds": 50.715,
+  "evidence": "evidence/runs/generation-1796153924360026900/01-parameter-dependencies/attempt-02"
+}

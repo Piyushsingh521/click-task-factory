@@ -1,0 +1,12 @@
+{
+  "axis": "input-sources",
+  "attempt": 5,
+  "max_retries": 4,
+  "reason": {
+    "stage": "reference patch",
+    "exception_type": "ValueError",
+    "message": "Source edit is ambiguous or a no-op: src/click/core.py (matches=0, before='        envvar: str | cabc.Sequence[str] | None = None,\\n        shell_complete: t.Callable[[Context, Parameter, str], li')"
+  },
+  "duration_seconds": 34.887,
+  "evidence": "evidence/runs/generation-1796294901815097600/01-input-sources/attempt-05"
+}

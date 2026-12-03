@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 4,
+  "max_retries": 3,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "LLMError",
+    "message": "spec: provider call failed (ServiceUnavailableError)."
+  },
+  "duration_seconds": 3.145,
+  "evidence": "evidence/runs/generation-1796156278487001300/01-parameter-dependencies/attempt-04"
+}

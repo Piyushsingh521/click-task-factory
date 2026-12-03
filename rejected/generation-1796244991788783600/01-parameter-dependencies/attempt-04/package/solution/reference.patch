@@ -1,0 +1,107 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..4b0aa03 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,38 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++
++        for param in self.params:
++            if not isinstance(param, Option):
++                continue
++
++            seen: set[str] = set()
++            required_options: list[Option] = []
++
++            for target_name in getattr(param, "_requires", ()):
++                if target_name in seen:
++                    raise ValueError(
++                        f"requires for parameter '{param.name}' contains duplicate option '{target_name}'"
++                    )
++
++                seen.add(target_name)
++                target = next(
++                    (
++                        candidate
++                        for candidate in self.params
++                        if isinstance(candidate, Option) and candidate.name == target_name
++                    ),
++                    None,
++                )
++
++                if target is None or target is param:
++                    raise ValueError(
++                        f"requires for parameter '{param.name}' must name a different option on the same command: '{target_name}'"
++                    )
++
++                required_options.append(target)
++
++            param._requires_options = tuple(required_options)
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1410,6 +1442,41 @@ class Command:
+             )
+             echo(style(message, fg="red"), err=True)
+ 
++        for param in self.params:
++            if not isinstance(param, Option):
++                continue
++
++            source = ctx.get_parameter_source(param.name)
++            if (
++                not getattr(param, "_requires_options", ())
++                or ctx.params.get(param.name) is None
++                or source
++                not in (
++                    ParameterSource.COMMANDLINE,
++                    ParameterSource.ENVIRONMENT,
++                    ParameterSource.PROMPT,
++                )
++            ):
++                continue
++
++            for target in param._requires_options:
++                target_source = ctx.get_parameter_source(target.name)
++                if (
++                    ctx.params.get(target.name) is None
++                    or target_source
++                    not in (
++                        ParameterSource.COMMANDLINE,
++                        ParameterSource.ENVIRONMENT,
++                        ParameterSource.PROMPT,
++                    )
++                ):
++                    raise MissingParameter(
++                        message=f"Option '{param.name}' requires option '{target.name}'.",
++                        ctx=ctx,
++                        param=target,
++                        param_type="option",
++                    )
++
+         if self.callback is not None:
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..41eb1a7 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -370,8 +370,16 @@ def option(
+     if cls is None:
+         cls = Option
+ 
++    requires = attrs.pop("requires", ())
++    if isinstance(requires, str):
++        requires = (requires,)
++    else:
++        requires = tuple(requires)
++
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        option = cls(param_decls, **attrs)
++        option._requires = requires
++        _param_memo(f, option)
+         return f
+ 
+     return decorator

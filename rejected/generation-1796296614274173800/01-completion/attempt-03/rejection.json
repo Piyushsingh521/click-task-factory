@@ -1,0 +1,25 @@
+{
+  "axis": "completion",
+  "attempt": 3,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "mutant",
+    "reward": 0.0,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "AssertionError": 4
+    },
+    "failing_cases": [
+      "/tests/test_feature.py::test_legacy_choice_type_completion_without_custom_callback",
+      "/tests/test_feature.py::test_custom_callback_none_falls_back_to_type_and_lists_are_authoritative",
+      "/tests/test_feature.py::test_completion_exceptions_propagate_unchanged_and_only_once",
+      "/tests/test_feature.py::test_cli_completion_falls_back_and_help_is_unchanged"
+    ],
+    "stdout_tail": "ption item>, '') != (<click.core.Context object at 0x708fe1d2fed0>, <Option item>, 'pre')\nE     Use -v to get more diff\n_________ test_completion_exceptions_propagate_unchanged_and_only_once _________\n/tests/test_feature.py:109: in test_completion_exceptions_propagate_unchanged_and_only_once\n    assert type_calls == [(ctx, fallback_param, \"x\")]\nE   AssertionError: assert [(<click.core...on item>, '')] == [(<click.core...n item>, 'x')]\nE     \nE     At index 0 diff: (<click.core.Context object at 0x708fe1d2f390>, <Option item>, '') != (<click.core.Context object at 0x708fe1d2f390>, <Option item>, 'x')\nE     Use -v to get more diff\n_____________ test_cli_completion_falls_back_and_help_is_unchanged _____________\n/tests/test_feature.py:140: in test_cli_completion_falls_back_and_help_is_unchanged\n    assert completion.output.strip() == \"plain,alpha\"\nE   AssertionError: assert 'plain,alpha\\nplain,beta' == 'plain,alpha'\nE     \nE     - plain,alpha\nE     + plain,alpha\nE     ?            +\nE     + plain,beta\n=========================== short test summary info ============================\nFAILED ::test_legacy_choice_type_completion_without_custom_callback - Asserti...\nFAILED ::test_custom_callback_none_falls_back_to_type_and_lists_are_authoritative\nFAILED ::test_completion_exceptions_propagate_unchanged_and_only_once - Asser...\nFAILED ::test_cli_completion_falls_back_and_help_is_unchanged - AssertionErro...\n========================= 4 failed, 9 passed in 0.39s ==========================\n",
+    "message": "mutant: missing cases or regression failure"
+  },
+  "duration_seconds": 317.479,
+  "evidence": "evidence/runs/generation-1796296614274173800/01-completion/attempt-03"
+}

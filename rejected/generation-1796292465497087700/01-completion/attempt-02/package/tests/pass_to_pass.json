@@ -1,0 +1,5 @@
+[
+  "tests/test_shell_completion.py::test_type_choice",
+  "tests/test_shell_completion.py::test_full_complete",
+  "/tests/test_feature.py::test_legacy_completion_items_preserve_choice_order"
+]

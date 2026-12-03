@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 4,
+  "max_retries": 3,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ProviderRateLimitError",
+    "message": "tests: Groq still returned HTTP 429 after 4 attempts. Retry after 28 seconds. Check the project's token and request quotas."
+  },
+  "duration_seconds": 45.372,
+  "evidence": "evidence/runs/generation-1796154621761488400/01-parameter-dependencies/attempt-04"
+}

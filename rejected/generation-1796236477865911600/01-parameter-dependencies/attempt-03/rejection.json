@@ -1,0 +1,20 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 3,
+  "max_retries": 3,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "nop",
+    "reward": null,
+    "pytest_exit": null,
+    "exception_counts": {},
+    "observed": {
+      "nop": null,
+      "oracle": null
+    },
+    "message": "nop: expected exactly one Harbor verifier case report"
+  },
+  "duration_seconds": 287.31,
+  "evidence": "evidence/runs/generation-1796236477865911600/01-parameter-dependencies/attempt-03"
+}

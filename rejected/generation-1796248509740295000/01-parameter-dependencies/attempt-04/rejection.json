@@ -1,0 +1,50 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 4,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "oracle",
+    "reward": 0.0,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "NameError": 25,
+      "AssertionError": 19
+    },
+    "failing_cases": [
+      "tests/test_defaults.py::test_shared_param_prefers_first_default",
+      "tests/test_basic.py::test_choice_argument_optional_metavar",
+      "tests/test_defaults.py::test_parameter_source_on_parse_result_bypass",
+      "tests/test_options.py::test_default_dual_option_callback",
+      "/tests/test_feature.py::test_legacy_parameters_without_dependencies_keep_existing_behavior",
+      "/tests/test_feature.py::test_option_requires_is_stored_as_a_tuple",
+      "/tests/test_feature.py::test_option_requires_defaults_to_an_empty_tuple",
+      "/tests/test_feature.py::test_argument_requires_is_supported",
+      "/tests/test_feature.py::test_invalid_option_requires_names_are_rejected",
+      "/tests/test_feature.py::test_unknown_option_dependency_is_rejected_when_command_is_built",
+      "/tests/test_feature.py::test_ambiguous_option_dependency_is_rejected_when_command_is_built",
+      "/tests/test_feature.py::test_option_dependency_requires_explicit_command_line_presence",
+      "/tests/test_feature.py::test_default_source_does_not_activate_option_dependencies",
+      "/tests/test_feature.py::test_default_map_source_activates_option_dependencies",
+      "/tests/test_feature.py::test_environment_source_activates_option_dependencies",
+      "/tests/test_feature.py::test_explicit_empty_string_activates_option_dependencies",
+      "/tests/test_feature.py::test_explicit_false_flag_activates_option_dependencies",
+      "/tests/test_feature.py::test_argument_dependency_is_checked_when_argument_is_explicit",
+      "/tests/test_feature.py::test_expose_value_false_parameter_can_satisfy_a_dependency",
+      "/tests/test_feature.py::test_dependency_validation_uses_command_parameter_order",
+      "/tests/test_feature.py::test_dependency_validation_uses_declaration_order",
+      "/tests/test_feature.py::test_prompt_source_activates_option_dependencies",
+      "/tests/test_feature.py::test_dependency_cycles_are_allowed_when_all_parameters_are_supplied",
+      "/tests/test_feature.py::test_help_bypasses_dependencies_without_changing_help_output"
+    ],
+    "stdout_tail": "defaults_to_an_empty_tuple - assert 'requires' ...\nFAILED ::test_argument_requires_is_supported - assert 'requires' in mappingpr...\nFAILED ::test_invalid_option_requires_names_are_rejected - assert 'requires' ...\nFAILED ::test_unknown_option_dependency_is_rejected_when_command_is_built - a...\nFAILED ::test_ambiguous_option_dependency_is_rejected_when_command_is_built\nFAILED ::test_option_dependency_requires_explicit_command_line_presence - ass...\nFAILED ::test_default_source_does_not_activate_option_dependencies - assert '...\nFAILED ::test_default_map_source_activates_option_dependencies - assert 'requ...\nFAILED ::test_environment_source_activates_option_dependencies - assert 'requ...\nFAILED ::test_explicit_empty_string_activates_option_dependencies - assert 'r...\nFAILED ::test_explicit_false_flag_activates_option_dependencies - assert 'req...\nFAILED ::test_argument_dependency_is_checked_when_argument_is_explicit - asse...\nFAILED ::test_expose_value_false_parameter_can_satisfy_a_dependency - assert ...\nFAILED ::test_dependency_validation_uses_command_parameter_order - assert 're...\nFAILED ::test_dependency_validation_uses_declaration_order - assert 'requires...\nFAILED ::test_prompt_source_activates_option_dependencies - assert 'requires'...\nFAILED ::test_dependency_cycles_are_allowed_when_all_parameters_are_supplied\nFAILED ::test_help_bypasses_dependencies_without_changing_help_output - asser...\n============================== 44 failed in 4.41s ==============================\n",
+    "observed": {
+      "nop": 0.0,
+      "oracle": 0.0
+    },
+    "message": "oracle: missing cases or regression failure"
+  },
+  "duration_seconds": 190.519,
+  "evidence": "evidence/runs/generation-1796248509740295000/01-parameter-dependencies/attempt-04"
+}

@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 3,
+  "max_retries": 3,
+  "reason": {
+    "stage": "reference patch",
+    "exception_type": "LLMError",
+    "message": "patch: response did not validate. Issues: response (json_invalid)."
+  },
+  "duration_seconds": 123.687,
+  "evidence": "evidence/runs/generation-1796232915668260300/01-parameter-dependencies/attempt-03"
+}

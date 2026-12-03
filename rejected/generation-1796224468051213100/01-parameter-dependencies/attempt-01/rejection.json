@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 1,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "LLMError",
+    "message": "spec: provider call failed (Timeout)."
+  },
+  "duration_seconds": 145.127,
+  "evidence": "evidence/runs/generation-1796224468051213100/01-parameter-dependencies/attempt-01"
+}

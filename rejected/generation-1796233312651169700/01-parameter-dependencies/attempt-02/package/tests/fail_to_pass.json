@@ -1,0 +1,114 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_option_decorator_accepts_requires_keyword",
+    "requirements": [
+      "REQ-1",
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_none_matches_baseline",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_default_is_empty_tuple",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_stored_as_tuple",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_companion_supplied_runs_callback",
+    "requirements": [
+      "REQ-2",
+      "REQ-8"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_missing_companion_usage_error",
+    "requirements": [
+      "REQ-2",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_default_companion_not_sufficient",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_envvar_companion_not_sufficient",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_default_map_not_sufficient",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_absent_option_not_evaluated",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_missing_message_lists_all_companions",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_unknown_companion_runtime_error",
+    "requirements": [
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_invalid_types_raise_typeerror",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_construction_ignores_owner",
+    "requirements": [
+      "REQ-5",
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_not_transitive",
+    "requirements": [
+      "REQ-7"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_does_not_mention_requires",
+    "requirements": [
+      "REQ-8"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_shared_param_default_unchanged",
+    "requirements": [
+      "REQ-9"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_choice_argument_metavar_unchanged",
+    "requirements": [
+      "REQ-10"
+    ]
+  }
+]

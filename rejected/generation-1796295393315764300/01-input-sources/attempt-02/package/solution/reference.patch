@@ -1,0 +1,50 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..b2a9c67 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2999,8 +2999,13 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        *,
++        envvar_merge: bool = False,
+         **attrs: t.Any,
+     ) -> None:
++        if envvar_merge and not multiple:
++            raise ValueError("envvar_merge requires multiple=True")
++
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3050,6 +3055,7 @@ class Option(Parameter):
+             self.default = 0
+ 
+         self.allow_from_autoenv = allow_from_autoenv
++        self.envvar_merge = envvar_merge
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+@@ -3589,6 +3595,23 @@ class Option(Parameter):
+ 
+         :meta private:
+         """
++        if self.envvar_merge and self.envvar and not isinstance(self.envvar, str):
++            merged_rv: list[str] = []
++            found_envvar = False
++
++            for envvar in self.envvar:
++                rv = os.environ.get(envvar)
++
++                if rv:
++                    found_envvar = True
++                    merged_rv.extend(self.type.split_envvar_value(rv))
++
++            if found_envvar:
++                if self.nargs != 1:
++                    merged_rv = batch(merged_rv, self.nargs)  # type: ignore[assignment]
++
++                return merged_rv
++
+         rv = self.resolve_envvar_value(ctx)
+ 
+         # Absent environment variable or an empty string is interpreted as unset.

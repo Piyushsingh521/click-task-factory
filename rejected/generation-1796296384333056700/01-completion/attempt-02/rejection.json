@@ -1,0 +1,12 @@
+{
+  "axis": "completion",
+  "attempt": 2,
+  "max_retries": 4,
+  "reason": {
+    "stage": "reference patch",
+    "exception_type": "ValueError",
+    "message": "Source edit is ambiguous or a no-op: src/click/core.py (matches=2, before='        self.deprecated = deprecated')"
+  },
+  "duration_seconds": 63.998,
+  "evidence": "evidence/runs/generation-1796296384333056700/01-completion/attempt-02"
+}

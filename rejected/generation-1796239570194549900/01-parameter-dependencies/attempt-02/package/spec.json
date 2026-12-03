@@ -1,0 +1,93 @@
+{
+  "slug": "option-requires-dependency",
+  "axis": "parameter-dependencies",
+  "title": "Declare required companion parameters for an Option",
+  "objective": "Let an Option declare, by name, other parameters that must receive a non-default value whenever this Option is supplied on the command line, so that dependent-option misuse is reported as a usage error before the callback runs.",
+  "api": [
+    {
+      "owner": "src/click/decorators.py",
+      "member": "option",
+      "signature": "(*param_decls: str, cls: type[Option] | None=None, requires: str | cabc.Sequence[str] | None=None, **attrs: t.Any)",
+      "types": "requires: str | Sequence[str] | None; returns Callable[[FC], FC]; forwarded to Option as keyword 'requires'.",
+      "defaults": "requires=None, meaning no dependency is declared and behavior is unchanged.",
+      "exceptions": "TypeError if requires is neither None, a str, nor a sequence of str. Other exceptions are unchanged.",
+      "exit_codes": "Not applicable to the decorator itself; unchanged for the command run.",
+      "help_behavior": "Unchanged. The help text does not list requires entries unless the help string is written by the author."
+    },
+    {
+      "owner": "src/click/core.py",
+      "member": "Parameter",
+      "signature": "(..., requires: str | cabc.Sequence[str] | None = None, ...)",
+      "types": "requires: str | Sequence[str] | None; stored as a tuple[str, ...] attribute named requires.",
+      "defaults": "requires=None is normalized to an empty tuple () and stores no dependency.",
+      "exceptions": "TypeError on invalid types as in option. ValueError if a name in requires equals the parameter's own name.",
+      "exit_codes": "Not applicable.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "src/click/core.py",
+      "member": "Context.invoke",
+      "signature": "(self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any)",
+      "types": "Unchanged signature and return type t.Any | V.",
+      "defaults": "Unchanged.",
+      "exceptions": "Unchanged for direct callback invocation. Dependency validation runs only during command parsing, not during Context.invoke.",
+      "exit_codes": "Unchanged.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "src/click/exceptions.py",
+      "member": "MissingParameter",
+      "signature": "(message: str | None = None, ctx: Context | None = None, param: Parameter | None = None, param_hint: str | None = None, param_type: str | None = None)",
+      "types": "Unchanged.",
+      "defaults": "Unchanged.",
+      "exceptions": "Unchanged. Dependency violations are NOT raised as MissingParameter; they use UsageError (see REQ-3).",
+      "exit_codes": "Unchanged.",
+      "help_behavior": "Unchanged."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "option(..., requires=...) and Parameter(..., requires=...) accept a single parameter name (str) or a sequence of parameter names; each name refers to the name attribute of another parameter on the same command. Defaults to None, which declares no dependency and leaves all existing behavior unchanged."
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "A dependency is considered satisfied when the named parameter's value came from the command line or from an environment variable or default source that is not the parameter's built-in default of None, False, or an empty tuple. A parameter that is absent or set only to its default does not satisfy a dependency."
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "When the dependent Option is supplied on the command line and any required parameter is unsatisfied, parsing fails with click.UsageError (a subclass of ClickException) whose message names the dependent option and lists every unsatisfied parameter name in declaration order. The command callback is not invoked. The process exits with code 2 when run through the standard main() path."
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "If the dependent Option is not supplied on the command line (its value comes only from its default), no dependency check is performed and no error is raised, regardless of requires contents."
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "A name in requires that does not match any parameter on the same command raises a RuntimeError during command setup or first parse, before any argument values are consumed. The message includes the dependent parameter name and the unknown name."
+    },
+    {
+      "id": "REQ-6",
+      "behavior": "Dependencies are not transitive. Checking requires only verifies direct declared names; it does not follow chains of requires declarations."
+    },
+    {
+      "id": "REQ-7",
+      "behavior": "Help output (--help) is unchanged by the presence of requires. No additional lines, usage fragments, or metavar text are added for dependencies."
+    },
+    {
+      "id": "REQ-8",
+      "behavior": "Existing options and arguments that do not declare requires have unchanged parsing, defaults, error messages, and exit codes. Context.invoke behavior is unchanged and does not run dependency checks."
+    },
+    {
+      "id": "REQ-9",
+      "behavior": "Dependency checks run after type conversion and before callbacks of any parameter are invoked, so a dependency failure takes precedence over callback side effects for that parameter."
+    }
+  ],
+  "baseline_symbols": [
+    "src/click/decorators.py::option",
+    "src/click/core.py::Parameter",
+    "src/click/core.py::Context.invoke",
+    "src/click/exceptions.py::MissingParameter",
+    "tests/test_defaults.py::test_shared_param_prefers_first_default"
+  ]
+}

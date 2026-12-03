@@ -1,0 +1,23 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 3,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "oracle",
+    "reward": 0.47058823529411764,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "Failed": 5,
+      "AssertionError": 4
+    },
+    "observed": {
+      "nop": 0.0,
+      "oracle": 0.47058823529411764
+    },
+    "message": "oracle: a feature case did not execute behaviorally"
+  },
+  "duration_seconds": 220.833,
+  "evidence": "evidence/runs/generation-1796241056527408700/01-parameter-dependencies/attempt-03"
+}

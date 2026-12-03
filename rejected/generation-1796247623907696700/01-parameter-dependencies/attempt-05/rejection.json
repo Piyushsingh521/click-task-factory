@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 5,
+  "max_retries": 4,
+  "reason": {
+    "stage": "reference patch",
+    "exception_type": "ValueError",
+    "message": "Source edit is ambiguous or a no-op: src/click/core.py"
+  },
+  "duration_seconds": 26.924,
+  "evidence": "evidence/runs/generation-1796247623907696700/01-parameter-dependencies/attempt-05"
+}

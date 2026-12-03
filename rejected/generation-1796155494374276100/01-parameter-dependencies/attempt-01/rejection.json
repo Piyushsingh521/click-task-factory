@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 3,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "ProviderConfigurationError",
+    "message": "spec: Groq returned HTTP 404 for gemini/gemini-2.5-flash. Check FACTORY_MODEL against the models available to your Groq project."
+  },
+  "duration_seconds": 19.229,
+  "evidence": "evidence/runs/generation-1796155494374276100/01-parameter-dependencies/attempt-01"
+}

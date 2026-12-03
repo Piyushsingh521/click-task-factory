@@ -1,0 +1,33 @@
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..dbdfb9e 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -350,7 +350,10 @@ def argument(
+ 
+ 
+ def option(
+-    *param_decls: str, cls: type[Option] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Option] | None = None,
++    requires: str | cabc.Sequence[str] | None = None,
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an option to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Option`; all keyword
+@@ -370,6 +373,16 @@ def option(
+     if cls is None:
+         cls = Option
+ 
++    if requires is not None:
++        if isinstance(requires, str):
++            requires = (requires,)
++        elif not isinstance(requires, cabc.Sequence) or not all(
++            isinstance(r, str) for r in requires
++        ):
++            raise TypeError("'requires' must be a str or a sequence of str.")
++
++        attrs["requires"] = tuple(requires)
++
+     def decorator(f: FC) -> FC:
+         _param_memo(f, cls(param_decls, **attrs))
+         return f

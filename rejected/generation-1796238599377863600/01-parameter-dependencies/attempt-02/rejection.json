@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 2,
+  "max_retries": 4,
+  "reason": {
+    "stage": "reference patch",
+    "exception_type": "IndentationError",
+    "line": 2817
+  },
+  "duration_seconds": 43.83,
+  "evidence": "evidence/runs/generation-1796238599377863600/01-parameter-dependencies/attempt-02"
+}

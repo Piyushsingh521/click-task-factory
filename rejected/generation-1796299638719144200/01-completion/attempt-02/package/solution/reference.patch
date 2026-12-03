@@ -1,0 +1,60 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..c4e29d8 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -49,6 +49,11 @@ def shell_complete(
+         return 0
+ 
+     if instruction == "complete":
++        try:
++            comp._validate_max_completions()
++        except ValueError:
++            return 1
++
+         echo(comp.complete().encode())
+         return 0
+ 
+@@ -302,6 +307,7 @@ class ShellComplete:
+     ctx_args: cabc.MutableMapping[str, t.Any]
+     prog_name: str
+     complete_var: str
++    max_completions: int | None = None
+ 
+     def __init__(
+         self,
+@@ -350,6 +356,18 @@ class ShellComplete:
+         """
+         raise NotImplementedError
+ 
++    def _validate_max_completions(self) -> int | None:
++        max_completions = self.max_completions
++
++        if max_completions is not None and (
++            isinstance(max_completions, bool)
++            or not isinstance(max_completions, int)
++            or max_completions <= 0
++        ):
++            raise ValueError("max_completions must be None or a positive integer.")
++
++        return max_completions
++
+     def get_completions(
+         self, args: list[str], incomplete: str
+     ) -> list[CompletionItem[str]]:
+@@ -360,9 +378,15 @@ class ShellComplete:
+         :param args: List of complete args before the incomplete value.
+         :param incomplete: Value being completed. May be empty.
+         """
++        max_completions = self._validate_max_completions()
+         ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+         obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+-        return obj.shell_complete(ctx, incomplete)
++        completions = obj.shell_complete(ctx, incomplete)
++
++        if max_completions is not None:
++            return completions[:max_completions]
++
++        return completions
+ 
+     def format_completion(self, item: CompletionItem[str]) -> str:
+         """Format a completion item into the form recognized by the

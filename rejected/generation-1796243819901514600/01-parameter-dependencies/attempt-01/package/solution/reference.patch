@@ -1,0 +1,127 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..4acb6e5 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,17 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++
++        param_names = {param.name for param in self.params}
++
++        for param in self.params:
++            for required_name in getattr(param, "required_if", ()):
++                if not required_name:
++                    raise ValueError("required_if names must not be empty")
++                if required_name == param.name:
++                    raise ValueError("a parameter cannot require itself")
++                if required_name not in param_names:
++                    raise ValueError(f"unknown required_if parameter {required_name!r}")
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1411,6 +1422,25 @@ class Command:
+             echo(style(message, fg="red"), err=True)
+ 
+         if self.callback is not None:
++            for param in self.params:
++                required_if = getattr(param, "required_if", ())
++
++                if not required_if:
++                    continue
++
++                if not any(
++                    ctx.get_parameter_source(name) is not None
++                    and ctx.get_parameter_source(name) is not ParameterSource.DEFAULT
++                    for name in required_if
++                ):
++                    continue
++
++                if (
++                    ctx.get_parameter_source(param.name) is None
++                    or ctx.get_parameter_source(param.name) is ParameterSource.DEFAULT
++                ):
++                    raise MissingParameter(param=param, ctx=ctx)
++
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..9c46a93 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -322,7 +322,10 @@ def _param_memo(f: t.Callable[..., t.Any], param: Parameter) -> None:
+ 
+ 
+ def argument(
+-    *param_decls: str, cls: type[Argument] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Argument] | None = None,
++    required_if: str | t.Sequence[str] | None = None,
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an argument to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Argument`; all keyword
+@@ -339,18 +342,34 @@ def argument(
+         ``cls``.
+     :param attrs: Passed as keyword arguments to the constructor of ``cls``.
+     """
++    if required_if is None:
++        required_if_names: tuple[str, ...] = ()
++    elif isinstance(required_if, str):
++        required_if_names = (required_if,)
++    elif isinstance(required_if, t.Sequence):
++        if not all(isinstance(name, str) for name in required_if):
++            raise TypeError("required_if must contain only strings")
++        required_if_names = tuple(dict.fromkeys(required_if))
++    else:
++        raise TypeError("required_if must be a string or a sequence of strings")
++
+     if cls is None:
+         cls = Argument
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        param = cls(param_decls, **attrs)
++        param.required_if = required_if_names
++        _param_memo(f, param)
+         return f
+ 
+     return decorator
+ 
+ 
+ def option(
+-    *param_decls: str, cls: type[Option] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Option] | None = None,
++    required_if: str | t.Sequence[str] | None = None,
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an option to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Option`; all keyword
+@@ -367,11 +386,24 @@ def option(
+         ``cls``.
+     :param attrs: Passed as keyword arguments to the constructor of ``cls``.
+     """
++    if required_if is None:
++        required_if_names: tuple[str, ...] = ()
++    elif isinstance(required_if, str):
++        required_if_names = (required_if,)
++    elif isinstance(required_if, t.Sequence):
++        if not all(isinstance(name, str) for name in required_if):
++            raise TypeError("required_if must contain only strings")
++        required_if_names = tuple(dict.fromkeys(required_if))
++    else:
++        raise TypeError("required_if must be a string or a sequence of strings")
++
+     if cls is None:
+         cls = Option
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        param = cls(param_decls, **attrs)
++        param.required_if = required_if_names
++        _param_memo(f, param)
+         return f
+ 
+     return decorator

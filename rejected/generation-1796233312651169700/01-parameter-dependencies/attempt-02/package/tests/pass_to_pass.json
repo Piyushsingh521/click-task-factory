@@ -1,0 +1,5 @@
+[
+  "tests/test_defaults.py::test_shared_param_prefers_first_default",
+  "tests/test_basic.py::test_choice_argument_optional_metavar",
+  "/tests/test_feature.py::test_legacy_plain_option_roundtrip"
+]

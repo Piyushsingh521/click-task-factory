@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 4,
+  "max_retries": 3,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Feature manifest must cover exactly the locked requirements"
+  },
+  "duration_seconds": 61.068,
+  "evidence": "evidence/runs/generation-1796232915668260300/01-parameter-dependencies/attempt-04"
+}

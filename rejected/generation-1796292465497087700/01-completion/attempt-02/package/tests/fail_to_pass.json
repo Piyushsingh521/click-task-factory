@@ -1,0 +1,21 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_get_completions_default_and_limited_results",
+    "requirements": [
+      "REQ-1",
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_get_completions_rejects_invalid_limits",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_completion_cli_remains_unlimited_and_help_has_no_limit_option",
+    "requirements": [
+      "REQ-4"
+    ]
+  }
+]

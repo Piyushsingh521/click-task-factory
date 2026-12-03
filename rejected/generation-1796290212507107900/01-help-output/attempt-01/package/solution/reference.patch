@@ -1,0 +1,76 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..63f0cd7 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1668,7 +1668,70 @@ class _BaseCommand(Command, metaclass=_FakeSubclassCheck):
+     """
+ 
+ 
+-class Group(Command):
++class _HelpAllMixin:
++    def get_params(self, ctx: Context) -> list[Parameter]:
++        params = list(super().get_params(ctx))  # type: ignore[misc]
++
++        if self.add_help_option:
++            option = getattr(self, "_help_all_option", None)
++
++            if option is None:
++                option = Option(
++                    ["--help-all"],
++                    is_flag=True,
++                    is_eager=True,
++                    expose_value=False,
++                    callback=self._show_help_all,
++                    help=_("Show help for the command and all subcommands."),
++                )
++                self._help_all_option = option
++
++            params.append(option)
++
++        return params
++
++    def _show_help_all(
++        self, ctx: Context, param: Parameter, value: t.Any
++    ) -> t.Any:
++        if value and not ctx.resilient_parsing:
++            from .termui import echo
++
++            formatter = ctx.make_formatter()
++            self.format_help_all(ctx, formatter)  # type: ignore[attr-defined]
++            echo(formatter.getvalue(), color=ctx.color)
++            ctx.exit()
++
++        return value
++
++    def format_help_all(self, ctx: Context, formatter: HelpFormatter) -> None:
++        self.format_help(ctx, formatter)  # type: ignore[attr-defined]
++
++        def write_command(
++            command: Command, name: str, parent_ctx: Context, parent_path: str
++        ) -> None:
++            path = f"{parent_path} {name}" if parent_path else name
++            command_ctx = command.context_class(
++                command, info_name=name, parent=parent_ctx
++            )
++            formatter.write_paragraph()
++            formatter.write(f"Command: {path}\n")
++            formatter.write(command.get_help(command_ctx))
++
++            if isinstance(command, Group):
++                for child_name in command.list_commands(command_ctx):
++                    child = command.get_command(command_ctx, child_name)
++
++                    if child is not None:
++                        write_command(child, child_name, command_ctx, path)
++
++        for name in self.list_commands(ctx):  # type: ignore[attr-defined]
++            command = self.get_command(ctx, name)  # type: ignore[attr-defined]
++
++            if command is not None:
++                write_command(command, name, ctx, ctx.command_path)
++
++
++class Group(_HelpAllMixin, Command):
+     """A group is a command that nests other commands (or more groups).
+ 
+     :param name: The name of the group command.

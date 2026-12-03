@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 2,
+  "max_retries": 1,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Invalid Python syntax in feature_source: invalid syntax (line 1): 'src/click/core.py::Parameter.requires\\n'"
+  },
+  "duration_seconds": 49.675,
+  "evidence": "evidence/runs/generation-1796190053354038400/01-parameter-dependencies/attempt-02"
+}

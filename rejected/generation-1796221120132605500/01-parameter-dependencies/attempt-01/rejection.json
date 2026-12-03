@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 1,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Require both upstream and legacy cases and classify every generated test"
+  },
+  "duration_seconds": 72.746,
+  "evidence": "evidence/runs/generation-1796221120132605500/01-parameter-dependencies/attempt-01"
+}

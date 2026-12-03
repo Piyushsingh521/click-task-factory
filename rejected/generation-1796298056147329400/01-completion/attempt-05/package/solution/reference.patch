@@ -1,0 +1,36 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..4ce1801 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -287,6 +287,9 @@ class ShellComplete:
+     .. versionadded:: 8.0
+     """
+ 
++    max_completions: int | None = None
++    """Maximum number of completion items to serialize, or ``None`` for no limit."""
++
+     name: t.ClassVar[str]
+     """Name to register the shell as with :func:`add_completion_class`.
+     This is used in completion instructions (``{name}_source`` and
+@@ -379,8 +382,21 @@ class ShellComplete:
+         completions, then calls :meth:`format_completion` for each
+         completion.
+         """
++        max_completions = self.max_completions
++
++        if max_completions is not None and (
++            isinstance(max_completions, bool)
++            or not isinstance(max_completions, int)
++            or max_completions < 1
++        ):
++            raise ValueError("max_completions must be None or a positive integer.")
++
+         args, incomplete = self.get_completion_args()
+         completions = self.get_completions(args, incomplete)
++
++        if max_completions is not None:
++            completions = completions[:max_completions]
++
+         out = [self.format_completion(item) for item in completions]
+         return "\n".join(out)
+ 

@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 1,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "ProviderConfigurationError",
+    "message": "spec: Groq returned HTTP 401 for openai/<model-name>. Check GROQ_API_KEY in the shell or project .env."
+  },
+  "duration_seconds": 19.017,
+  "evidence": "evidence/runs/generation-1796228641394034000/01-parameter-dependencies/attempt-01"
+}

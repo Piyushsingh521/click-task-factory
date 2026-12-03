@@ -1,0 +1,76 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..5e8b6d9 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,35 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++
++        parameter_names = {param.name for param in self.params}
++
++        for param in self.params:
++            requires = param.requires
++
++            if isinstance(requires, str):
++                requires = (requires,)
++            elif isinstance(requires, cabc.Sequence) and not isinstance(
++                requires, (bytes, bytearray)
++            ):
++                requires = tuple(requires)
++            else:
++                raise ValueError("requires must be a string or a sequence of strings")
++
++            if any(not isinstance(name, str) or not name for name in requires):
++                raise ValueError("requires names must be non-empty strings")
++
++            if len(set(requires)) != len(requires):
++                raise ValueError("requires names must not contain duplicates")
++
++            for name in requires:
++                if name == param.name:
++                    raise ValueError("a parameter cannot require itself")
++
++                if name not in parameter_names:
++                    raise ValueError(f"required parameter {name!r} does not exist")
++
++            param.requires = requires
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1410,6 +1439,19 @@ class Command:
+             )
+             echo(style(message, fg="red"), err=True)
+ 
++        for param in self.params:
++            source = ctx.get_parameter_source(param.name)
++
++            if source is None or source is ParameterSource.DEFAULT:
++                continue
++
++            for name in param.requires:
++                dependency = next(p for p in self.params if p.name == name)
++                dependency_source = ctx.get_parameter_source(name)
++
++                if dependency_source is None or dependency_source is ParameterSource.DEFAULT:
++                    raise MissingParameter(ctx=ctx, param=dependency)
++
+         if self.callback is not None:
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+@@ -2346,6 +2388,7 @@ class Parameter(ABC):
+         expose_value: bool = True,
+         is_eager: bool = False,
+         envvar: str | cabc.Sequence[str] | None = None,
++    requires: str | cabc.Sequence[str] = (),
+         shell_complete: t.Callable[
+             [Context, Parameter, str], list[CompletionItem] | list[str]
+         ]
+@@ -2380,6 +2423,7 @@ class Parameter(ABC):
+         self.is_eager = is_eager
+         self.metavar = metavar
+         self.envvar = envvar
++        self.requires = requires
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
+ 

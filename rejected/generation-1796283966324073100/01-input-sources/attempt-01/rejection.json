@@ -1,0 +1,12 @@
+{
+  "axis": "input-sources",
+  "attempt": 1,
+  "max_retries": 3,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "LLMError",
+    "message": "tests: response did not validate. Issues: missing or unusable response."
+  },
+  "duration_seconds": 247.283,
+  "evidence": "evidence/runs/generation-1796283966324073100/01-input-sources/attempt-01"
+}

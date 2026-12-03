@@ -1,0 +1,54 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..b7c499a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2998,6 +2998,7 @@ class Option(Parameter):
+         hidden: bool = False,
+         show_choices: bool = True,
+         show_envvar: bool = False,
++        requires: t.Sequence[str] | None = None,
+         deprecated: bool | str = False,
+         **attrs: t.Any,
+     ) -> None:
+@@ -3054,6 +3055,15 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if requires is None:
++            requires = ()
++        elif isinstance(requires, str) or not all(
++            isinstance(r, str) and r for r in requires
++        ):
++            raise TypeError("'requires' must be a sequence of non-empty strings.")
++
++        self.requires: tuple[str, ...] = tuple(requires)
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..57ea89b 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -350,7 +350,10 @@ def argument(
+ 
+ 
+ def option(
+-    *param_decls: str, cls: type[Option] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Option] | None = None,
++    requires: t.Sequence[str] | None = None,
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an option to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Option`; all keyword
+@@ -370,6 +373,9 @@ def option(
+     if cls is None:
+         cls = Option
+ 
++    if requires is not None:
++        attrs["requires"] = requires
++
+     def decorator(f: FC) -> FC:
+         _param_memo(f, cls(param_decls, **attrs))
+         return f

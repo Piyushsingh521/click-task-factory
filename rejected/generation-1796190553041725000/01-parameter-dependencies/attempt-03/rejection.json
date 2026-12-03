@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 3,
+  "max_retries": 2,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Invalid Python syntax in feature_source: invalid character '–' (U+2013) (line 1): 'Option Requires Dependency Parameter – tests for the new `requires` keyword on click.options, validation during invocation, help text inclusion, and error handling.\\n'"
+  },
+  "duration_seconds": 49.977,
+  "evidence": "evidence/runs/generation-1796190553041725000/01-parameter-dependencies/attempt-03"
+}

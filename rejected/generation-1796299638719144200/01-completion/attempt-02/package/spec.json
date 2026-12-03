@@ -1,0 +1,48 @@
+{
+  "slug": "completion-result-limit",
+  "axis": "completion",
+  "title": "Limit shell completion results",
+  "objective": "Allow a shell completion class to cap the number of candidates returned, while preserving candidate order and leaving unlimited completion as the default.",
+  "api": [
+    {
+      "owner": "click.shell_completion.ShellComplete",
+      "member": "max_completions",
+      "signature": "class attribute: max_completions: int | None",
+      "types": "A positive integer limits the number of returned CompletionItem objects. None disables the limit. bool, zero, negative integers, and non-integers are invalid.",
+      "defaults": "None.",
+      "exceptions": "ShellComplete.get_completions raises ValueError if max_completions is not None and is not a positive integer. Exceptions raised by completion callbacks or parameter types are otherwise unchanged.",
+      "exit_codes": "For a valid setting, completion command exit codes are unchanged: 0 for a recognized completion instruction and 1 for an unrecognized shell or instruction. An invalid setting produces no completion output and exits with status 1.",
+      "help_behavior": "--help behavior is unchanged; the setting does not alter generated help."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "A ShellComplete subclass may set max_completions to a positive integer to limit the candidates returned by get_completions. The default is None, which retains the existing unlimited behavior."
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "When a limit is set, get_completions returns at most that many candidates, taking them in the order they would otherwise be returned. The limit applies uniformly to candidates from command and parameter completion."
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "Limiting candidates does not alter the contents or ordering of retained CompletionItem objects. With max_completions set to None, completion results are unchanged."
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "A configured value other than None or a positive integer, including bool, raises ValueError from get_completions. During CLI completion, this configuration error produces no completion output and exit status 1."
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "The signatures of existing completion functions and methods are unchanged. Completion callback and parameter-type exceptions retain their existing behavior."
+    },
+    {
+      "id": "REQ-6",
+      "behavior": "Generated command help and --help behavior are unchanged."
+    }
+  ],
+  "baseline_symbols": [
+    "src/click/shell_completion.py::ShellComplete.get_completions",
+    "src/click/shell_completion.py::ShellComplete.complete"
+  ]
+}

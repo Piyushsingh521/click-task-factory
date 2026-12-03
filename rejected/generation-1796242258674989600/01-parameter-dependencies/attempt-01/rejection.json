@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 4,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "LLMError",
+    "message": "spec: provider call failed (InternalServerError)."
+  },
+  "duration_seconds": 64.25,
+  "evidence": "evidence/runs/generation-1796242258674989600/01-parameter-dependencies/attempt-01"
+}

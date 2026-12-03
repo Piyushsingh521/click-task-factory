@@ -1,0 +1,34 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_help_all_traverses_commands_in_depth_first_registration_order",
+    "requirements": [
+      "REQ-1",
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_group_help_documents_help_all_without_listing_descendants",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_all_availability_and_usage_errors",
+    "requirements": [
+      "REQ-1",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_format_help_all_writes_to_formatter_and_returns_none",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_all_propagates_descendant_help_exception_unchanged",
+    "requirements": [
+      "REQ-3"
+    ]
+  }
+]

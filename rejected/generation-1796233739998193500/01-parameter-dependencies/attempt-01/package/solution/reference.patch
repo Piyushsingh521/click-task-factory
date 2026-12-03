@@ -1,0 +1,68 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..60115e9 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1384,6 +1384,38 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        supplied_sources = (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT)
++        all_params = self.get_params(ctx)
++
++        for param in all_params:
++            if not isinstance(param, Option) or not param.requires:
++                continue
++
++            if ctx.get_parameter_source(param.name) not in supplied_sources:
++                continue
++
++            unmet: list[Parameter] = []
++
++            for name in param.requires:
++                dep = next((p for p in all_params if p.name == name), None)
++
++                if dep is None:
++                    raise RuntimeError(
++                        f"Option {param.name!r} requires unknown parameter {name!r}."
++                    )
++
++                if ctx.get_parameter_source(name) not in supplied_sources:
++                    unmet.append(dep)
++
++            if unmet:
++                names = ", ".join(p.opts[0] if p.opts else p.name for p in unmet)
++                raise MissingParameter(
++                    message=f"option {param.opts[0]} requires: {names}",
++                    ctx=ctx,
++                    param=param,
++                    param_type="option",
++                )
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2999,6 +3031,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        *,
++        requires: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3054,6 +3088,15 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if requires is not None and (
++            isinstance(requires, str)
++            or not isinstance(requires, cabc.Sequence)
++            or not all(isinstance(r, str) for r in requires)
++        ):
++            raise TypeError("'requires' must be a sequence of parameter names.")
++
++        self.requires: list[str] = list(requires or ())
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 

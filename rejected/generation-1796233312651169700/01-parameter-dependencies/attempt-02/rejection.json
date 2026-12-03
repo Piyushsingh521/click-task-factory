@@ -1,0 +1,20 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 2,
+  "max_retries": 3,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "nop",
+    "reward": null,
+    "pytest_exit": null,
+    "exception_counts": {},
+    "observed": {
+      "nop": null,
+      "oracle": null
+    },
+    "message": "Harbor run exited 1; see nop.log"
+  },
+  "duration_seconds": 161.524,
+  "evidence": "evidence/runs/generation-1796233312651169700/01-parameter-dependencies/attempt-02"
+}

@@ -1,0 +1,12 @@
+{
+  "axis": "help-output",
+  "attempt": 1,
+  "max_retries": 3,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ProviderRateLimitError",
+    "message": "tests: Groq returned HTTP 429. Retry after 56899 seconds."
+  },
+  "duration_seconds": 214.842,
+  "evidence": "evidence/runs/generation-1796285287157182700/01-help-output/attempt-01"
+}

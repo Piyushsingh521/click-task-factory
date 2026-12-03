@@ -1,0 +1,34 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..c8fa389 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -302,6 +302,7 @@ class ShellComplete:
+     ctx_args: cabc.MutableMapping[str, t.Any]
+     prog_name: str
+     complete_var: str
++    max_completions: int | None = None
+ 
+     def __init__(
+         self,
+@@ -379,8 +380,21 @@ class ShellComplete:
+         completions, then calls :meth:`format_completion` for each
+         completion.
+         """
++        max_completions = self.max_completions
++
++        if max_completions is not None and (
++            isinstance(max_completions, bool)
++            or not isinstance(max_completions, int)
++            or max_completions <= 0
++        ):
++            raise ValueError("max_completions must be a positive integer or None.")
++
+         args, incomplete = self.get_completion_args()
+         completions = self.get_completions(args, incomplete)
++
++        if max_completions is not None:
++            completions = completions[:max_completions]
++
+         out = [self.format_completion(item) for item in completions]
+         return "\n".join(out)
+ 

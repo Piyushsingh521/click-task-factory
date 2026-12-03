@@ -1,0 +1,12 @@
+{
+  "axis": "help-output",
+  "attempt": 2,
+  "max_retries": 2,
+  "reason": {
+    "stage": "reference patch",
+    "exception_type": "ValueError",
+    "message": "Source edit is ambiguous or a no-op: src/click/core.py"
+  },
+  "duration_seconds": 24.532,
+  "evidence": "evidence/runs/generation-1796290036562153000/01-help-output/attempt-02"
+}

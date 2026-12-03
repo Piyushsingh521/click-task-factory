@@ -1,0 +1,7 @@
+[
+  "tests/test_defaults.py::test_shared_param_prefers_first_default",
+  "tests/test_basic.py::test_choice_argument_optional_metavar",
+  "tests/test_defaults.py::test_parameter_source_on_parse_result_bypass",
+  "tests/test_options.py::test_default_dual_option_callback",
+  "/tests/test_feature.py::test_legacy_parameters_without_dependencies_keep_existing_behavior"
+]

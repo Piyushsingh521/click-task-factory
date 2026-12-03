@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 3,
+  "max_retries": 2,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Feature manifest must name unique top-level test functions"
+  },
+  "duration_seconds": 50.7,
+  "evidence": "evidence/runs/generation-1796190381183804900/01-parameter-dependencies/attempt-03"
+}

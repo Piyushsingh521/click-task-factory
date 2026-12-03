@@ -1,0 +1,33 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 4,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "nop",
+    "reward": 0.0,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "AssertionError": 1,
+      "TypeError": 6
+    },
+    "failing_cases": [
+      "/tests/test_feature.py::test_legacy_option_without_requires",
+      "/tests/test_feature.py::test_requires_single_option_and_argument",
+      "/tests/test_feature.py::test_requires_order_and_duplicate_names",
+      "/tests/test_feature.py::test_requires_parameter_sources",
+      "/tests/test_feature.py::test_requires_prompt_source_activates_option",
+      "/tests/test_feature.py::test_requires_construction_validation",
+      "/tests/test_feature.py::test_requires_cli_error_and_help_are_unchanged"
+    ],
+    "stdout_tail": "4: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'. Did you mean 'required'?\n________________ test_requires_cli_error_and_help_are_unchanged ________________\n/tests/test_feature.py:173: in test_requires_cli_error_and_help_are_unchanged\n    with_dependency = _requires_option(\nsrc/click/decorators.py:374: in decorator\n    _param_memo(f, cls(param_decls, **attrs))\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/core.py:3004: in __init__\n    super().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'. Did you mean 'required'?\n=========================== short test summary info ============================\nFAILED ::test_legacy_option_without_requires - AssertionError: assert None ==...\nFAILED ::test_requires_single_option_and_argument - TypeError: Parameter.__in...\nFAILED ::test_requires_order_and_duplicate_names - TypeError: Parameter.__ini...\nFAILED ::test_requires_parameter_sources - TypeError: Parameter.__init__() go...\nFAILED ::test_requires_prompt_source_activates_option - TypeError: Parameter....\nFAILED ::test_requires_construction_validation - TypeError: Parameter.__init_...\nFAILED ::test_requires_cli_error_and_help_are_unchanged - TypeError: Paramete...\n========================= 7 failed, 15 passed in 1.77s =========================\n",
+    "observed": {
+      "nop": 0.0,
+      "oracle": 0.0
+    },
+    "message": "nop: missing cases or regression failure"
+  },
+  "duration_seconds": 253.05,
+  "evidence": "evidence/runs/generation-1796245646230952000/01-parameter-dependencies/attempt-04"
+}

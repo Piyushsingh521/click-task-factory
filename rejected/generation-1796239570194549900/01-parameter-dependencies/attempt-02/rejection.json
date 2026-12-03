@@ -1,0 +1,22 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 2,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "oracle",
+    "reward": 0.0,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "AssertionError": 17
+    },
+    "observed": {
+      "nop": 0.0,
+      "oracle": 0.0
+    },
+    "message": "oracle: unexpected reward 0.0"
+  },
+  "duration_seconds": 182.604,
+  "evidence": "evidence/runs/generation-1796239570194549900/01-parameter-dependencies/attempt-02"
+}

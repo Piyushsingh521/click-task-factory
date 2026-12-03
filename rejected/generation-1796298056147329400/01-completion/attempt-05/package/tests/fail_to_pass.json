@@ -1,0 +1,40 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_max_completions_defaults_to_none",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_complete_limits_output_without_changing_candidates",
+    "requirements": [
+      "REQ-2",
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_complete_returns_all_available_items_or_empty_string",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_invalid_max_completions_values_raise_value_error",
+    "requirements": [
+      "REQ-1",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_none_max_completions_keeps_unlimited_newline_joining",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_does_not_expose_max_completions",
+    "requirements": [
+      "REQ-5"
+    ]
+  }
+]

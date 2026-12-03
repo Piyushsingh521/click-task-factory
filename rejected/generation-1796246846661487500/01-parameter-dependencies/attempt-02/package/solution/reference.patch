@@ -1,0 +1,95 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..11572b5 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -907,6 +907,36 @@ class Context:
+         else:
+             ctx = self
+ 
++        # Check dependencies from the root command to the current command.
++        command_contexts: list[Context] = []
++        current_ctx: Context | None = ctx
++
++        while current_ctx is not None:
++            command_contexts.append(current_ctx)
++            current_ctx = current_ctx.parent
++
++        for command_ctx in reversed(command_contexts):
++            command = command_ctx.command
++
++            if command is None:
++                continue
++
++            for param in command.params:
++                if (
++                    not param.requires
++                    or command_ctx.get_parameter_source(param.name) is ParameterSource.DEFAULT
++                ):
++                    continue
++
++                for name in param.requires:
++                    if command_ctx.get_parameter_source(name) is ParameterSource.DEFAULT:
++                        dependency = next(p for p in command.params if p.name == name)
++                        raise MissingParameter(
++                            f"Parameter '{name}' is required when '{param.name}' is provided.",
++                            ctx=command_ctx,
++                            param=dependency,
++                        )
++
+         with augment_usage_errors(self), ctx:
+             return callback(*args, **kwargs)
+ 
+@@ -1067,6 +1097,13 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++
++        for param in self.params:
++            for name in param.requires:
++                if name == param.name or not any(p.name == name for p in self.params):
++                    raise ValueError(
++                        f"Parameter {param.name!r} requires an unknown or itself parameter {name!r}."
++                    )
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -2346,6 +2383,7 @@ class Parameter(ABC):
+         expose_value: bool = True,
+         is_eager: bool = False,
+         envvar: str | cabc.Sequence[str] | None = None,
++        requires: str | cabc.Sequence[str] = (),
+         shell_complete: t.Callable[
+             [Context, Parameter, str], list[CompletionItem] | list[str]
+         ]
+@@ -2380,6 +2418,16 @@ class Parameter(ABC):
+         self.is_eager = is_eager
+         self.metavar = metavar
+         self.envvar = envvar
++
++        if isinstance(requires, str):
++            requires = (requires,)
++        elif not isinstance(requires, cabc.Sequence):
++            raise TypeError("requires must be a string or a sequence of strings")
++
++        if any(not isinstance(name, str) or not name for name in requires):
++            raise TypeError("requires must contain non-empty strings")
++
++        self.requires = tuple(requires)
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
+ 
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..16e1ace 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -197,6 +197,10 @@ class MissingParameter(BadParameter):
+             param_type = self.param.param_type_name
+ 
+         msg = self.message
++
++        if msg.startswith("Parameter '") and "' is required when '" in msg:
++            return msg
++
+         if self.param is not None:
+             msg_extra = self.param.type.get_missing_message(
+                 param=self.param, ctx=self.ctx

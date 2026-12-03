@@ -1,0 +1,106 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_option_decorator_accepts_requires_keyword",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_str_normalized_to_tuple",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_sequence_kept_in_order",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_default_is_empty_tuple",
+    "requirements": [
+      "REQ-1",
+      "REQ-8"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_non_string_type_error",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_self_reference_value_error",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_dependency_satisfied_by_command_line",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_dependency_unsatisfied_usage_error",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_unsatisfied_lists_all_in_declaration_order",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_value_does_not_satisfy",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_envvar_satisfies_dependency",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_dependent_not_supplied_no_check",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_unknown_requires_name_runtime_error",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_dependency_not_transitive",
+    "requirements": [
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_unchanged_by_requires",
+    "requirements": [
+      "REQ-7"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_context_invoke_skips_dependency_check",
+    "requirements": [
+      "REQ-8"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_callback_not_run_on_dependency_failure",
+    "requirements": [
+      "REQ-3",
+      "REQ-9"
+    ]
+  }
+]

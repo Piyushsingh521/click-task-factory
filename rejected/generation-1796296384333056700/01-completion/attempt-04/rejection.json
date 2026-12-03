@@ -1,0 +1,12 @@
+{
+  "axis": "completion",
+  "attempt": 4,
+  "max_retries": 4,
+  "reason": {
+    "stage": "reference patch",
+    "exception_type": "ValueError",
+    "message": "Source edit is ambiguous or a no-op: src/click/core.py (matches=0, before='    ) -> None:\\n        self.name = name')"
+  },
+  "duration_seconds": 28.376,
+  "evidence": "evidence/runs/generation-1796296384333056700/01-completion/attempt-04"
+}

@@ -1,0 +1,68 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..b312caa 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2346,6 +2346,7 @@ class Parameter(ABC):
+         expose_value: bool = True,
+         is_eager: bool = False,
+         envvar: str | cabc.Sequence[str] | None = None,
++        envvar_joiner: str | None = None,
+         shell_complete: t.Callable[
+             [Context, Parameter, str], list[CompletionItem] | list[str]
+         ]
+@@ -2379,7 +2380,11 @@ class Parameter(ABC):
+         self._default_explicit = default is not UNSET
+         self.is_eager = is_eager
+         self.metavar = metavar
++        if envvar_joiner is not None and not isinstance(envvar_joiner, str):
++            raise TypeError("envvar_joiner must be a string or None")
++
+         self.envvar = envvar
++        self.envvar_joiner = envvar_joiner
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
+ 
+@@ -2733,15 +2738,23 @@ class Parameter(ABC):
+             if rv:
+                 return rv
+         else:
++            values = []
++
+             for envvar in self.envvar:
+                 rv = os.environ.get(envvar)
+ 
+-                # Return the first non-empty value of the list of environment variables.
+                 if rv:
+-                    return rv
++                    if self.envvar_joiner is None:
++                        # Return the first non-empty value of the list of environment variables.
++                        return rv
++
++                    values.append(rv)
+                 # Else, absence of value is interpreted as an environment variable that
+                 # is not set, so proceed to the next one.
+ 
++            if self.envvar_joiner is not None and values:
++                return self.envvar_joiner.join(values)
++
+         return None
+ 
+     def value_from_envvar(self, ctx: Context) -> str | cabc.Sequence[str] | None:
+@@ -2998,6 +3011,7 @@ class Option(Parameter):
+         hidden: bool = False,
+         show_choices: bool = True,
+         show_envvar: bool = False,
++        envvar_joiner: str | None = None,
+         deprecated: bool | str = False,
+         **attrs: t.Any,
+     ) -> None:
+@@ -3053,6 +3067,9 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        if envvar_joiner is not None and not isinstance(envvar_joiner, str):
++            raise TypeError("envvar_joiner must be a string or None")
++        self.envvar_joiner = envvar_joiner
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

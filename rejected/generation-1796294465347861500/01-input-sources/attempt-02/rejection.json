@@ -1,0 +1,28 @@
+{
+  "axis": "input-sources",
+  "attempt": 2,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "oracle",
+    "reward": 0.7142857142857143,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "AssertionError": 1,
+      "TypeError": 1
+    },
+    "failing_cases": [
+      "/tests/test_feature.py::test_join_sequence_values_in_order_and_keep_whitespace",
+      "/tests/test_feature.py::test_parameter_constructor_accepts_envvar_joiner"
+    ],
+    "stdout_tail": "ytest-8.4.2, pluggy-1.7.0\nrootdir: /app\nconfigfile: pyproject.toml\ncollected 20 items\n\ntests/test_options.py ......                                             [ 30%]\ntests/test_defaults.py ......                                            [ 60%]\n. .F.F....                                                               [100%]\n\n=================================== FAILURES ===================================\n____________ test_join_sequence_values_in_order_and_keep_whitespace ____________\n/tests/test_feature.py:23: in test_join_sequence_values_in_order_and_keep_whitespace\n    assert result.output == \"alpha|| |omega\\n\"\nE   AssertionError: assert 'alpha| |omega\\n' == 'alpha|| |omega\\n'\nE     \nE     - alpha|| |omega\nE     ?       -\nE     + alpha| |omega\n_______________ test_parameter_constructor_accepts_envvar_joiner _______________\n/tests/test_feature.py:46: in test_parameter_constructor_accepts_envvar_joiner\n    parameter = click.Parameter(\"value\", envvar_joiner=\"::\")\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   TypeError: Can't instantiate abstract class Parameter without an implementation for abstract methods '_parse_decls', 'add_to_parser'\n=========================== short test summary info ============================\nFAILED ::test_join_sequence_values_in_order_and_keep_whitespace - AssertionEr...\nFAILED ::test_parameter_constructor_accepts_envvar_joiner - TypeError: Can't ...\n========================= 2 failed, 18 passed in 0.93s =========================\n",
+    "observed": {
+      "nop": 0.0,
+      "oracle": 0.7142857142857143
+    },
+    "message": "oracle: a feature case did not execute behaviorally"
+  },
+  "duration_seconds": 230.024,
+  "evidence": "evidence/runs/generation-1796294465347861500/01-input-sources/attempt-02"
+}

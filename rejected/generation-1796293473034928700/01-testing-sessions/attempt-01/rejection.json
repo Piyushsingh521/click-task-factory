@@ -1,0 +1,19 @@
+{
+  "axis": "testing-sessions",
+  "attempt": 1,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "mutant",
+    "reward": 1.0,
+    "pytest_exit": 0,
+    "exception_counts": {},
+    "failing_cases": [],
+    "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.13.9, pytest-8.4.2, pluggy-1.7.0\nrootdir: /app\nconfigfile: pyproject.toml\ncollected 9 items\n\ntests/test_testing.py .                                                  [ 11%]\ntests/test_stream_lifecycle.py .                                         [ 22%]\n. .......                                                                [100%]\n\n============================== 9 passed in 2.49s ===============================\n",
+    "classification": "mutant_survived",
+    "message": "mutant: unexpected reward 1.0"
+  },
+  "duration_seconds": 461.296,
+  "evidence": "evidence/runs/generation-1796293473034928700/01-testing-sessions/attempt-01"
+}

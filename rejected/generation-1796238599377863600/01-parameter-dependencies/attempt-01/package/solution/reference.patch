@@ -1,0 +1,31 @@
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..e23f3b1 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -342,6 +342,9 @@ def argument(
+     if cls is None:
+         cls = Argument
+ 
++    if "requires" in attrs:
++        raise TypeError("Arguments do not support 'requires'.")
++
+     def decorator(f: FC) -> FC:
+         _param_memo(f, cls(param_decls, **attrs))
+         return f
+@@ -370,6 +373,16 @@ def option(
+     if cls is None:
+         cls = Option
+ 
++    requires = attrs.get("requires")
++    if requires is not None:
++        if isinstance(requires, str) or not isinstance(requires, (list, tuple)):
++            raise TypeError("'requires' must be a sequence of parameter names.")
++        for name in requires:
++            if not isinstance(name, str):
++                raise TypeError("'requires' entries must be str.")
++            if not name:
++                raise ValueError("'requires' entries must not be empty.")
++
+     def decorator(f: FC) -> FC:
+         _param_memo(f, cls(param_decls, **attrs))
+         return f

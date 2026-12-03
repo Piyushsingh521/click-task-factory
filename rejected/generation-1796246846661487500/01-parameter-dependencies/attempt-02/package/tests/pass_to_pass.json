@@ -1,0 +1,6 @@
+[
+  "tests/test_defaults.py::test_parameter_source_on_parse_result_bypass",
+  "tests/test_options.py::test_good_defaults_for_multiple",
+  "/tests/test_feature.py::test_existing_envvar_list_uses_first_nonempty_environment_variable",
+  "/tests/test_feature.py::test_existing_option_default_is_used_when_not_provided"
+]

@@ -1,0 +1,91 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..39eab97 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,33 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++
++        param_names = {param.name for param in self.params}
++
++        for param in self.params:
++            requires = getattr(param, "requires", ())
++
++            if isinstance(requires, str):
++                requires = (requires,)
++            elif isinstance(requires, cabc.Sequence):
++                requires = tuple(requires)
++            else:
++                raise ValueError("requires must be a string or a sequence of strings")
++
++            if any(not isinstance(name, str) or not name for name in requires):
++                raise ValueError("requires names must be non-empty strings")
++
++            if len(set(requires)) != len(requires):
++                raise ValueError("requires names must not contain duplicates")
++
++            for name in requires:
++                if name == param.name:
++                    raise ValueError("a parameter cannot require itself")
++
++                if name not in param_names:
++                    raise ValueError(f"unknown required parameter {name!r}")
++
++            param.requires = requires
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1410,6 +1437,24 @@ class Command:
+             )
+             echo(style(message, fg="red"), err=True)
+ 
++        for param in self.params:
++            requires = getattr(param, "requires", ())
++
++            if not requires:
++                continue
++
++            source = ctx.get_parameter_source(param.name)
++
++            if source is None or source is ParameterSource.DEFAULT:
++                continue
++
++            for name in requires:
++                dependency_source = ctx.get_parameter_source(name)
++
++                if dependency_source is None or dependency_source is ParameterSource.DEFAULT:
++                    dependency = next(p for p in self.params if p.name == name)
++                    raise MissingParameter(ctx=ctx, param=dependency)
++
+         if self.callback is not None:
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..8eb6268 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -343,7 +343,10 @@ def argument(
+         cls = Argument
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        requires = attrs.pop("requires", ())
++        param = cls(param_decls, **attrs)
++        param.requires = requires
++        _param_memo(f, param)
+         return f
+ 
+     return decorator
+@@ -371,7 +374,10 @@ def option(
+         cls = Option
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        requires = attrs.pop("requires", ())
++        param = cls(param_decls, **attrs)
++        param.requires = requires
++        _param_memo(f, param)
+         return f
+ 
+     return decorator

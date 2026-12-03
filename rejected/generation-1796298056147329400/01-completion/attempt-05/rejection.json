@@ -1,0 +1,19 @@
+{
+  "axis": "completion",
+  "attempt": 5,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "mutant",
+    "reward": 1.0,
+    "pytest_exit": 0,
+    "exception_counts": {},
+    "failing_cases": [],
+    "stdout_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.13.9, pytest-8.4.2, pluggy-1.7.0\nrootdir: /app\nconfigfile: pyproject.toml\ncollected 8 items\n\ntests/test_shell_completion.py .                                         [ 12%]\n. .......                                                                [100%]\n\n============================== 8 passed in 0.31s ===============================\n",
+    "classification": "mutant_survived",
+    "message": "mutant: unexpected reward 1.0"
+  },
+  "duration_seconds": 398.895,
+  "evidence": "evidence/runs/generation-1796298056147329400/01-completion/attempt-05"
+}

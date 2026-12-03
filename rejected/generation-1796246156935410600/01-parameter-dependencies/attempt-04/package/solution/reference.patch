@@ -1,0 +1,86 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8643cf7 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,19 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++
++        for param in self.params:
++            for dependency in getattr(param, "_requires", ()):
++                if dependency == param.name:
++                    raise TypeError(f"Option '{param.name}' cannot require itself")
++
++                matches = [p for p in self.params if p.name == dependency]
++
++                if len(matches) != 1:
++                    raise TypeError(
++                        f"Option '{param.name}' requires parameter '{dependency}', "
++                        "which must identify exactly one parameter"
++                    )
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1410,6 +1423,17 @@ class Command:
+             )
+             echo(style(message, fg="red"), err=True)
+ 
++        for param in self.params:
++            requires = getattr(param, "_requires", ())
++
++            if requires and ctx.get_parameter_source(param.name) != ParameterSource.DEFAULT:
++                for dependency in requires:
++                    if ctx.get_parameter_source(dependency) == ParameterSource.DEFAULT:
++                        raise UsageError(
++                            f"Option '{param.name}' requires parameter '{dependency}'.",
++                            ctx=ctx,
++                        )
++
+         if self.callback is not None:
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..82c1327 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -350,7 +350,10 @@ def argument(
+ 
+ 
+ def option(
+-    *param_decls: str, cls: type[Option] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Option] | None = None,
++    requires: str | t.Sequence[str] = (),
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an option to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Option`; all keyword
+@@ -367,11 +370,26 @@ def option(
+         ``cls``.
+     :param attrs: Passed as keyword arguments to the constructor of ``cls``.
+     """
++    if isinstance(requires, str):
++        requires = (requires,)
++    elif isinstance(requires, t.Sequence):
++        requires = tuple(requires)
++    else:
++        raise TypeError("requires must be a string or a sequence of strings")
++
++    if any(not isinstance(name, str) or not name for name in requires):
++        raise TypeError("requires must contain non-empty strings")
++
++    if len(set(requires)) != len(requires):
++        raise TypeError("requires cannot contain duplicate names")
++
+     if cls is None:
+         cls = Option
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        option = cls(param_decls, **attrs)
++        option._requires = requires
++        _param_memo(f, option)
+         return f
+ 
+     return decorator

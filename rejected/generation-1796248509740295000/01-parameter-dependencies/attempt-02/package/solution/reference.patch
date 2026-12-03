@@ -1,0 +1,143 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..c5f70c8 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,16 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++
++        for param in self.params:
++            for required_name in getattr(param, "requires", ()):
++                matches = [p for p in self.params if p.name == required_name]
++
++                if len(matches) != 1:
++                    raise ValueError(
++                        f"Parameter {param.name!r} requires {required_name!r}, "
++                        "which must match exactly one parameter on the command."
++                    )
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1411,6 +1421,43 @@ class Command:
+             echo(style(message, fg="red"), err=True)
+ 
+         if self.callback is not None:
++            for param in self.params:
++                requires = getattr(param, "requires", ())
++
++                if not requires:
++                    continue
++
++                source = ctx.get_parameter_source(param.name)
++
++                if source not in (
++                    ParameterSource.COMMANDLINE,
++                    ParameterSource.ENVIRONMENT,
++                    ParameterSource.PROMPT,
++                    ParameterSource.DEFAULT_MAP,
++                ):
++                    continue
++
++                for required_name in requires:
++                    target = next(p for p in self.params if p.name == required_name)
++                    target_source = ctx.get_parameter_source(required_name)
++
++                    if target_source not in (
++                        ParameterSource.COMMANDLINE,
++                        ParameterSource.ENVIRONMENT,
++                        ParameterSource.PROMPT,
++                        ParameterSource.DEFAULT_MAP,
++                    ):
++                        from .exceptions import MissingParameter
++
++                        raise MissingParameter(
++                            message=(
++                                f"Missing required parameter {required_name!r} "
++                                f"for {param.name!r}."
++                            ),
++                            ctx=ctx,
++                            param=target,
++                        )
++
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..9bd0237 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import inspect
++import collections.abc as cabc
+ import typing as t
+ from functools import update_wrapper
+ from gettext import gettext as _
+@@ -321,8 +322,31 @@ def _param_memo(f: t.Callable[..., t.Any], param: Parameter) -> None:
+         f.__click_params__.append(param)  # type: ignore
+ 
+ 
++def _normalize_requires(
++    requires: cabc.Sequence[str], param_name: str | None
++) -> tuple[str, ...]:
++    if isinstance(requires, str) or not isinstance(requires, cabc.Sequence):
++        raise ValueError("requires must be a sequence of parameter names")
++
++    names = tuple(requires)
++
++    if any(not isinstance(name, str) or not name for name in names):
++        raise ValueError("requires names must be non-empty strings")
++
++    if len(set(names)) != len(names):
++        raise ValueError("requires names must be unique")
++
++    if param_name in names:
++        raise ValueError("a parameter cannot require itself")
++
++    return names
++
++
+ def argument(
+-    *param_decls: str, cls: type[Argument] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Argument] | None = None,
++    requires: cabc.Sequence[str] = (),
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an argument to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Argument`; all keyword
+@@ -343,14 +367,19 @@ def argument(
+         cls = Argument
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        param = cls(param_decls, **attrs)
++        param.requires = _normalize_requires(requires, param.name)
++        _param_memo(f, param)
+         return f
+ 
+     return decorator
+ 
+ 
+ def option(
+-    *param_decls: str, cls: type[Option] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Option] | None = None,
++    requires: cabc.Sequence[str] = (),
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an option to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Option`; all keyword
+@@ -371,7 +400,9 @@ def option(
+         cls = Option
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        param = cls(param_decls, **attrs)
++        param.requires = _normalize_requires(requires, param.name)
++        _param_memo(f, param)
+         return f
+ 
+     return decorator

@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 1,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "ProviderConfigurationError",
+    "message": "spec: Groq returned HTTP 404 for openrouter/qwen/qwen3-coder:free. Check FACTORY_MODEL against the models available to your Groq project."
+  },
+  "duration_seconds": 18.321,
+  "evidence": "evidence/runs/generation-1796222481061018800/01-parameter-dependencies/attempt-01"
+}

@@ -1,0 +1,12 @@
+{
+  "axis": "input-sources",
+  "attempt": 2,
+  "max_retries": 3,
+  "reason": {
+    "stage": "reference patch",
+    "exception_type": "ProviderRateLimitError",
+    "message": "patch: Groq returned HTTP 429. Retry after 57154 seconds."
+  },
+  "duration_seconds": 150.99,
+  "evidence": "evidence/runs/generation-1796284322349950400/01-input-sources/attempt-02"
+}

@@ -1,0 +1,12 @@
+{
+  "axis": "input-sources",
+  "attempt": 1,
+  "max_retries": 3,
+  "reason": {
+    "stage": "reference patch",
+    "exception_type": "LLMError",
+    "message": "patch: response did not validate. Issues: response (json_invalid)."
+  },
+  "duration_seconds": 774.116,
+  "evidence": "evidence/runs/generation-1796284322349950400/01-input-sources/attempt-01"
+}

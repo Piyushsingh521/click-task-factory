@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 3,
+  "max_retries": 3,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Check public API usage, requirement coverage, and the upstream and legacy test IDs."
+  },
+  "duration_seconds": 33.429,
+  "evidence": "evidence/runs/generation-1796154621761488400/01-parameter-dependencies/attempt-03"
+}

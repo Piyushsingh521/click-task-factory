@@ -1,0 +1,117 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_option_signature_accepts_requires",
+    "requirements": [
+      "REQ-1",
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_default_none_no_check",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_satisfied_on_cmdline_exits_0",
+    "requirements": [
+      "REQ-3",
+      "REQ-7"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_missing_exits_2",
+    "requirements": [
+      "REQ-3",
+      "REQ-5",
+      "REQ-7"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_not_checked_when_declaring_absent",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_satisfied_by_envvar",
+    "requirements": [
+      "REQ-3",
+      "REQ-9"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_satisfied_by_default",
+    "requirements": [
+      "REQ-3",
+      "REQ-9"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_none_default_unsatisfied",
+    "requirements": [
+      "REQ-3",
+      "REQ-9"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_single_str_typeerror",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_unknown_name_typeerror",
+    "requirements": [
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_callback_not_run_on_failure",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_missing_parameter_attributes",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_message_lists_names_in_order",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_resilient_parsing_skips",
+    "requirements": [
+      "REQ-8"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_order_independent",
+    "requirements": [
+      "REQ-11"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_help_unchanged",
+    "requirements": [
+      "REQ-10"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_attribute_tuple",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_empty_list_no_check",
+    "requirements": [
+      "REQ-4"
+    ]
+  }
+]

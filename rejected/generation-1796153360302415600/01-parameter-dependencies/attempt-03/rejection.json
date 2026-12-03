@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 3,
+  "max_retries": 3,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "ValueError",
+    "message": "Check the selected axis, upstream symbol citations, and consecutive requirement IDs."
+  },
+  "duration_seconds": 18.464,
+  "evidence": "evidence/runs/generation-1796153360302415600/01-parameter-dependencies/attempt-03"
+}

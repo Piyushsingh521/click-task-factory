@@ -1,0 +1,6 @@
+[
+  "tests/test_testing.py::test_catch_exceptions_cli_runner",
+  "tests/test_stream_lifecycle.py::test_exception_does_not_corrupt_next_invoke",
+  "/tests/test_feature.py::test_legacy_runner_invocation_remains_unchanged",
+  "/tests/test_feature.py::test_legacy_runner_catches_command_exception"
+]

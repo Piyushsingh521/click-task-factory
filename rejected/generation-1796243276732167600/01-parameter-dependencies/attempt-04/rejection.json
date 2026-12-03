@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 4,
+  "max_retries": 4,
+  "reason": {
+    "stage": "mutants",
+    "exception_type": "LLMError",
+    "message": "mutants: provider call failed (APIError)."
+  },
+  "duration_seconds": 0.207,
+  "evidence": "evidence/runs/generation-1796243276732167600/01-parameter-dependencies/attempt-04"
+}

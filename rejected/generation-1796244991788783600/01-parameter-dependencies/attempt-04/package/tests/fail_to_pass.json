@@ -1,0 +1,76 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_accepts_a_single_parameter_name",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_sequence_checks_names_in_declared_order",
+    "requirements": [
+      "REQ-1",
+      "REQ-3",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_rejects_unknown_argument_and_self_targets",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_rejects_duplicate_targets",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_trigger_does_not_activate_and_default_target_does_not_satisfy",
+    "requirements": [
+      "REQ-2",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_map_trigger_does_not_activate_dependency",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_environment_source_activates_trigger_and_satisfies_target",
+    "requirements": [
+      "REQ-2",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_prompt_source_activates_trigger_after_prompt_resolution",
+    "requirements": [
+      "REQ-2",
+      "REQ-3",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_first_active_trigger_in_command_parameter_order_wins",
+    "requirements": [
+      "REQ-3",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_missing_dependency_raises_missing_parameter_with_target_and_context",
+    "requirements": [
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_does_not_check_requirements_and_matches_unrelated_help",
+    "requirements": [
+      "REQ-6"
+    ]
+  }
+]

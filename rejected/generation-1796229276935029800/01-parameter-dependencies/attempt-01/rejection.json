@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 1,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "LLMError",
+    "message": "spec: response did not validate. Issues: slug (missing), objective (missing), api (missing), requirements (missing)."
+  },
+  "duration_seconds": 127.002,
+  "evidence": "evidence/runs/generation-1796229276935029800/01-parameter-dependencies/attempt-01"
+}

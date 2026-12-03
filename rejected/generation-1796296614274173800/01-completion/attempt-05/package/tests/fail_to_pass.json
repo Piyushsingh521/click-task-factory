@@ -1,0 +1,22 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_custom_callback_none_falls_back_to_type_and_lists_are_authoritative",
+    "requirements": [
+      "REQ-1",
+      "REQ-2",
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_completion_exceptions_propagate_unchanged_and_only_once",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_cli_completion_falls_back_and_help_is_unchanged",
+    "requirements": [
+      "REQ-5"
+    ]
+  }
+]

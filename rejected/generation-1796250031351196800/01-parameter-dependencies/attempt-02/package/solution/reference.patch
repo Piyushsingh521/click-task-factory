@@ -1,0 +1,99 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..813ecc8 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,32 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++
++        for param in self.params:
++            if not isinstance(param, Option):
++                continue
++
++            for dependency_name in param.requires:
++                if dependency_name == param.name:
++                    raise ValueError(
++                        f"Option '{param.name}' cannot require itself."
++                    )
++
++                dependency = next(
++                    (p for p in self.params if p.name == dependency_name), None
++                )
++
++                if dependency is None:
++                    raise ValueError(
++                        f"Option '{param.name}' requires unknown option "
++                        f"'{dependency_name}'."
++                    )
++
++                if not isinstance(dependency, Option):
++                    raise ValueError(
++                        f"Option '{param.name}' requires '{dependency_name}', "
++                        "which is not an option."
++                    )
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1411,6 +1437,34 @@ class Command:
+             echo(style(message, fg="red"), err=True)
+ 
+         if self.callback is not None:
++            triggered_sources = {
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++                ParameterSource.PROMPT,
++            }
++            satisfied_sources = triggered_sources | {ParameterSource.DEFAULT_MAP}
++
++            for param in self.params:
++                if not isinstance(param, Option) or not param.requires:
++                    continue
++
++                if ctx.get_parameter_source(param.name) not in triggered_sources:
++                    continue
++
++                for dependency_name in param.requires:
++                    if ctx.get_parameter_source(dependency_name) not in satisfied_sources:
++                        dependency = next(
++                            p for p in self.params if p.name == dependency_name
++                        )
++                        raise MissingParameter(
++                            message=(
++                                f"Option '{param.name}' requires option "
++                                f"'{dependency_name}'."
++                            ),
++                            ctx=ctx,
++                            param=dependency,
++                        )
++
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+@@ -2999,6 +3053,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        requires: cabc.Sequence[str] = (),
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3029,6 +3084,18 @@ class Option(Parameter):
+         self.hidden = hidden
+ 
+         # Phase 2: flag-kind inference.
++        if isinstance(requires, str):
++            raise TypeError("requires must be a sequence of strings, not a string.")
++
++        requires = tuple(requires)
++
++        if any(not isinstance(name, str) for name in requires):
++            raise TypeError("requires entries must be strings.")
++
++        if any(not name for name in requires) or len(set(requires)) != len(requires):
++            raise ValueError("requires entries must be non-empty and unique.")
++
++        self.requires = requires
+         self.is_flag, self._flag_needs_value = self._infer_flag_kind(
+             is_flag, flag_value
+         )

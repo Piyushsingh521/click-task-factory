@@ -1,0 +1,32 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_session_state_lifecycle",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_session_invocation_matches_runner",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_session_tracks_results_and_exceptions",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_session_exit_preserves_results_and_propagates",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_session_help_and_exit_codes_match_runner",
+    "requirements": [
+      "REQ-5"
+    ]
+  }
+]

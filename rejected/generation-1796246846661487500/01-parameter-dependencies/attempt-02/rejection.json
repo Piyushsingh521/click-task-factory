@@ -1,0 +1,41 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 2,
+  "max_retries": 3,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "oracle",
+    "reward": 0.0,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "AssertionError": 16
+    },
+    "failing_cases": [
+      "/tests/test_feature.py::test_option_requirement_reports_usage_error",
+      "/tests/test_feature.py::test_option_requirement_direct_invoke_raises_missing_parameter",
+      "/tests/test_feature.py::test_command_line_dependency_value_satisfies_requirement",
+      "/tests/test_feature.py::test_environment_variable_dependency_value_satisfies_requirement",
+      "/tests/test_feature.py::test_default_map_dependency_value_satisfies_requirement",
+      "/tests/test_feature.py::test_prompt_dependency_value_satisfies_requirement",
+      "/tests/test_feature.py::test_ordinary_default_does_not_satisfy_dependency",
+      "/tests/test_feature.py::test_ordinary_default_dependent_does_not_activate_requirement",
+      "/tests/test_feature.py::test_dependencies_are_checked_in_declared_order",
+      "/tests/test_feature.py::test_requirement_checks_do_not_report_unactivated_transitive_dependency",
+      "/tests/test_feature.py::test_argument_requirement_accepts_string_dependency",
+      "/tests/test_feature.py::test_help_bypasses_requirements_and_does_not_change_help_text",
+      "/tests/test_feature.py::test_invalid_requires_value_type_is_rejected",
+      "/tests/test_feature.py::test_invalid_requires_sequence_entry_is_rejected",
+      "/tests/test_feature.py::test_unknown_and_self_requirements_are_rejected_when_command_is_constructed",
+      "/tests/test_feature.py::test_help_does_not_enforce_runtime_requirements"
+    ],
+    "stdout_tail": "ion at 0x735bd33e98a0> = click.option\n=========================== short test summary info ============================\nFAILED ::test_option_requirement_reports_usage_error - assert 'requires' in m...\nFAILED ::test_option_requirement_direct_invoke_raises_missing_parameter - ass...\nFAILED ::test_command_line_dependency_value_satisfies_requirement - assert 'r...\nFAILED ::test_environment_variable_dependency_value_satisfies_requirement - a...\nFAILED ::test_default_map_dependency_value_satisfies_requirement - assert 're...\nFAILED ::test_prompt_dependency_value_satisfies_requirement - assert 'require...\nFAILED ::test_ordinary_default_does_not_satisfy_dependency - assert 'requires...\nFAILED ::test_ordinary_default_dependent_does_not_activate_requirement - asse...\nFAILED ::test_dependencies_are_checked_in_declared_order - assert 'requires' ...\nFAILED ::test_requirement_checks_do_not_report_unactivated_transitive_dependency\nFAILED ::test_argument_requirement_accepts_string_dependency - assert 'requir...\nFAILED ::test_help_bypasses_requirements_and_does_not_change_help_text - asse...\nFAILED ::test_invalid_requires_value_type_is_rejected - assert 'requires' in ...\nFAILED ::test_invalid_requires_sequence_entry_is_rejected - assert 'requires'...\nFAILED ::test_unknown_and_self_requirements_are_rejected_when_command_is_constructed\nFAILED ::test_help_does_not_enforce_runtime_requirements - assert 'requires' ...\n======================== 16 failed, 37 passed in 1.09s =========================\n",
+    "observed": {
+      "nop": 0.0,
+      "oracle": 0.0
+    },
+    "message": "oracle: unexpected reward 0.0"
+  },
+  "duration_seconds": 286.702,
+  "evidence": "evidence/runs/generation-1796246846661487500/01-parameter-dependencies/attempt-02"
+}

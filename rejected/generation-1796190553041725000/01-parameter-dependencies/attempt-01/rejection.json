@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 2,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Generated tests must import click"
+  },
+  "duration_seconds": 67.436,
+  "evidence": "evidence/runs/generation-1796190553041725000/01-parameter-dependencies/attempt-01"
+}

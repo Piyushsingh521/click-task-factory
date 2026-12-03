@@ -1,0 +1,28 @@
+{
+  "axis": "help-output",
+  "attempt": 2,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "oracle",
+    "reward": 0.6,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "AssertionError": 1,
+      "NoArgsIsHelpError": 1
+    },
+    "failing_cases": [
+      "/tests/test_feature.py::test_group_help_documents_help_all_without_listing_descendants",
+      "/tests/test_feature.py::test_format_help_all_writes_to_formatter_and_returns_none"
+    ],
+    "stdout_tail": "=================================== FAILURES ===================================\n________ test_group_help_documents_help_all_without_listing_descendants ________\n/tests/test_feature.py:61: in test_group_help_documents_help_all_without_listing_descendants\n    assert \"Child command help.\" not in result.output\nE   AssertionError: assert 'Child command help.' not in 'Usage: root...mand help.\\n'\nE     \nE     'Child command help.' is contained here:\nE       \nE         child  Child command help.\n__________ test_format_help_all_writes_to_formatter_and_returns_none ___________\n/tests/test_feature.py:85: in test_format_help_all_writes_to_formatter_and_returns_none\n    ctx = group.make_context(\"root\", [])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/click/core.py:1364: in make_context\n    self.parse_args(ctx, args)\nsrc/click/core.py:2071: in parse_args\n    raise NoArgsIsHelpError(ctx)\nE   click.exceptions.NoArgsIsHelpError: Usage: root [OPTIONS] COMMAND [ARGS]...\nE   \nE     Root group help.\nE   \nE   Options:\nE     --help      Show this message and exit.\nE     --help-all  Show help for the command and all subcommands.\nE   \nE   Commands:\nE     child  Child command help.\n=========================== short test summary info ============================\nFAILED ::test_group_help_documents_help_all_without_listing_descendants - Ass...\nFAILED ::test_format_help_all_writes_to_formatter_and_returns_none - click.ex...\n========================= 2 failed, 20 passed in 1.36s =========================\n",
+    "observed": {
+      "nop": 0.0,
+      "oracle": 0.6
+    },
+    "message": "oracle: a feature case did not execute behaviorally"
+  },
+  "duration_seconds": 225.028,
+  "evidence": "evidence/runs/generation-1796290212507107900/01-help-output/attempt-02"
+}

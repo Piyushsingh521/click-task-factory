@@ -1,0 +1,85 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..f4d098a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,17 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++        params_by_name = {param.name: param for param in self.params}
++
++        for param in self.params:
++            for required_name in getattr(param, "_requires", ()):
++                if required_name == param.name:
++                    raise ValueError(f"Parameter {param.name!r} cannot require itself.")
++
++                if required_name not in params_by_name:
++                    raise ValueError(
++                        f"Unknown required parameter {required_name!r} for {param.name!r}."
++                    )
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1410,6 +1421,30 @@ class Command:
+             )
+             echo(style(message, fg="red"), err=True)
+ 
++        params_by_name = {param.name: param for param in self.params}
++        active_sources = {
++            ParameterSource.COMMANDLINE,
++            ParameterSource.ENVIRONMENT,
++            ParameterSource.PROMPT,
++        }
++
++        for param in self.params:
++            if ctx.get_parameter_source(param.name) not in active_sources:
++                continue
++
++            for required_name in getattr(param, "_requires", ()):
++                required = params_by_name[required_name]
++
++                if ctx.get_parameter_source(required_name) not in active_sources:
++                    raise MissingParameter(
++                        message=(
++                            f"Parameter '{param.name}' requires parameter "
++                            f"'{required_name}'."
++                        ),
++                        ctx=ctx,
++                        param=required,
++                    )
++
+         if self.callback is not None:
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..252cd70 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -367,11 +367,26 @@ def option(
+         ``cls``.
+     :param attrs: Passed as keyword arguments to the constructor of ``cls``.
+     """
++    requires = attrs.pop("requires", ())
++
++    if isinstance(requires, str):
++        requires = (requires,)
++    elif isinstance(requires, (list, tuple)) and all(
++        isinstance(name, str) for name in requires
++    ):
++        requires = tuple(requires)
++    else:
++        raise TypeError("requires must be a string, list of strings, or tuple of strings")
++
++    requires = tuple(dict.fromkeys(requires))
++
+     if cls is None:
+         cls = Option
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        param = cls(param_decls, **attrs)
++        param._requires = requires
++        _param_memo(f, param)
+         return f
+ 
+     return decorator

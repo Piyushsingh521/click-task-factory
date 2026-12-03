@@ -1,0 +1,140 @@
+{
+  "slug": "option-requires-dependency",
+  "axis": "parameter-dependencies",
+  "title": "Declarative requires= dependency between options",
+  "objective": "Let an Option declare that it may only be supplied when other named parameters are also supplied, and reject the invocation with a usage error that names the missing parameter. Today this check must be written by hand in a callback; the new keyword makes it declarative and consistent across commands. Existing envvar resolution (Parameter.resolve_envvar_value returns the first non-empty environment variable in list order) and all other parameter behavior stay unchanged.",
+  "api": [
+    {
+      "owner": "click.Option",
+      "member": "requires",
+      "signature": "Option.__init__(..., requires: t.Sequence[str] | None = None, ...)",
+      "types": "requires: Sequence[str] | None. Each item is the name (Parameter.name) of another parameter on the same command. Strings only; non-string items are not accepted.",
+      "defaults": "None. When None or an empty sequence, no dependency is enforced and behavior is unchanged.",
+      "exceptions": "Raises TypeError at Option construction if requires is not None and is not a sequence of str. Raises ValueError at command construction time if a listed name does not match any parameter name on the same command. During parsing, raises click.exceptions.MissingParameter with param_type='option' and param set to this Option when the dependency condition is violated.",
+      "exit_codes": "When the command is run in standalone mode and the violation is raised, the process exits with code 2 (the usage-error code). Exit codes for successful invocations are unchanged.",
+      "help_behavior": "Unchanged. The requires value is not rendered in --help output; the option's help text and usage line are exactly as they are without requires."
+    },
+    {
+      "owner": "click.Option",
+      "member": "requires (condition on satisfaction)",
+      "signature": "Not applicable as a separate callable; governs Option.__init__ requires handling during parsing.",
+      "types": "A dependent parameter is 'supplied' when its ParameterSource is COMMANDLINE or ENVIRONMENT. ParameterSource.DEFAULT and DEFAULT_MAP do not count as supplied.",
+      "defaults": "Not applicable.",
+      "exceptions": "MissingParameter as above.",
+      "exit_codes": "2 in standalone mode.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "click.decorators.option",
+      "member": "requires keyword forwarding",
+      "signature": "option(*param_decls: str, cls: type[Option] | None = None, **attrs: t.Any) -> Callable[[FC], FC]",
+      "types": "Unchanged signature. requires is forwarded through **attrs to Option.",
+      "defaults": "Unchanged. Omitting requires is equivalent to requires=None.",
+      "exceptions": "Same as Option.requires.",
+      "exit_codes": "Same as Option.requires.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "click.decorators.argument",
+      "member": "requires",
+      "signature": "argument(*param_decls: str, cls: type[Argument] | None = None, **attrs: t.Any) -> Callable[[FC], FC]",
+      "types": "Not applicable. Argument does not accept requires; passing it raises TypeError from Argument.__init__ as an unexpected keyword.",
+      "defaults": "Not applicable.",
+      "exceptions": "TypeError for requires on Argument.",
+      "exit_codes": "Not applicable.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "click.core.Parameter",
+      "member": "requires",
+      "signature": "Not applicable. Base Parameter is unchanged; the keyword is defined only on Option.",
+      "types": "Not applicable.",
+      "defaults": "Not applicable.",
+      "exceptions": "Not applicable.",
+      "exit_codes": "Unchanged.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "click.exceptions.MissingParameter",
+      "member": "param_type",
+      "signature": "MissingParameter(message: str | None = None, ctx: Context | None = None, param: Parameter | None = None, param_type: str | None = None)",
+      "types": "param_type is 'option' for dependency violations. Other values are unchanged.",
+      "defaults": "Unchanged.",
+      "exceptions": "Not applicable; this class is the raised exception.",
+      "exit_codes": "2 in standalone mode.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "click.core.Context.invoke",
+      "member": "callback invocation",
+      "signature": "Context.invoke(self, callback, /, *args, **kwargs)",
+      "types": "Unchanged.",
+      "defaults": "Unchanged.",
+      "exceptions": "Unchanged. The command callback is not invoked when a dependency violation is raised during parsing.",
+      "exit_codes": "Unchanged for successful runs.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "click.parser._OptionParser",
+      "member": "parse_args",
+      "signature": "Not applicable. Parsing is unchanged; dependency checks run after parsing completes.",
+      "types": "Not applicable.",
+      "defaults": "Not applicable.",
+      "exceptions": "Not applicable.",
+      "exit_codes": "Unchanged.",
+      "help_behavior": "Unchanged."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "Option accepts a keyword argument requires: Sequence[str] | None, defaulting to None. With None or an empty sequence, behavior is identical to the baseline for all invocations."
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "Each entry in requires must be a str naming another parameter on the same command. A non-str entry or a non-sequence value raises TypeError at Option construction."
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "A name in requires that does not match any parameter name on the owning command raises ValueError when the command is constructed."
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "A parameter counts as supplied when its value source is COMMANDLINE or ENVIRONMENT. Values from DEFAULT or DEFAULT_MAP do not count as supplied."
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "If the dependent Option is supplied and any listed parameter is not supplied, parsing fails with click.exceptions.MissingParameter whose param is the dependent Option and whose param_type is 'option'."
+    },
+    {
+      "id": "REQ-6",
+      "behavior": "The dependency check runs after all parameters have been parsed and before the command callback is invoked; the command callback is not called when REQ-5 applies."
+    },
+    {
+      "id": "REQ-7",
+      "behavior": "When the dependent Option is not supplied, listed parameters may be supplied or omitted; no error is raised."
+    },
+    {
+      "id": "REQ-8",
+      "behavior": "Exit code is 2 when the MissingParameter from REQ-5 reaches standalone-mode handling. Exit code 0 is unchanged for valid invocations."
+    },
+    {
+      "id": "REQ-9",
+      "behavior": "--help output is unchanged; requires does not add text to the option help, usage line, or metavar."
+    },
+    {
+      "id": "REQ-10",
+      "behavior": "The argument decorator and Argument class do not accept requires; passing it raises TypeError. The option decorator forwards requires unchanged to Option."
+    },
+    {
+      "id": "REQ-11",
+      "behavior": "Existing envvar resolution through Parameter.resolve_envvar_value is unchanged: for an envvar list, the first non-empty environment variable in list order is used, and an environment-supplied value counts as supplied per REQ-4."
+    }
+  ],
+  "baseline_symbols": [
+    "src/click/core.py::Parameter",
+    "src/click/exceptions.py::MissingParameter",
+    "src/click/decorators.py::option",
+    "src/click/core.py::Context.invoke"
+  ]
+}

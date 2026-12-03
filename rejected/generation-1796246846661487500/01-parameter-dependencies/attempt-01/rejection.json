@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 3,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Regression manifest contains an unknown or overlapping test"
+  },
+  "duration_seconds": 68.731,
+  "evidence": "evidence/runs/generation-1796246846661487500/01-parameter-dependencies/attempt-01"
+}

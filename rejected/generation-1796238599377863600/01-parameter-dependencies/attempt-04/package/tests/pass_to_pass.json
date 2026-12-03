@@ -1,0 +1,7 @@
+[
+  "tests/test_options.py::test_good_defaults_for_multiple",
+  "tests/test_arguments.py::test_required_argument",
+  "tests/test_defaults.py::test_default_map_source",
+  "/tests/test_feature.py::test_legacy_option_without_requires_still_runs",
+  "/tests/test_feature.py::test_legacy_envvar_first_nonempty"
+]

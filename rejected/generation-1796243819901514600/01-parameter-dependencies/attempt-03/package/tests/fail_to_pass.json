@@ -1,0 +1,76 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_option_required_when_command_line_trigger_is_supplied",
+    "requirements": [
+      "REQ-1",
+      "REQ-3",
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_argument_required_when_its_trigger_is_absent",
+    "requirements": [
+      "REQ-3",
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_source_does_not_activate_option_requirement",
+    "requirements": [
+      "REQ-1",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_environment_source_activates_option_requirement",
+    "requirements": [
+      "REQ-1",
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_map_source_activates_option_requirement",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_any_listed_trigger_activates_requirement_and_duplicates_are_harmless",
+    "requirements": [
+      "REQ-1",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_string_trigger_resolves_normalized_option_name",
+    "requirements": [
+      "REQ-2",
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_invalid_required_if_types_raise_type_error",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_unknown_empty_and_self_trigger_names_raise_value_error",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_conditional_option_help_matches_unconditional_help",
+    "requirements": [
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_conditional_requirement_uses_usage_error_exit_code_and_blocks_callback",
+    "requirements": [
+      "REQ-3",
+      "REQ-6"
+    ]
+  }
+]

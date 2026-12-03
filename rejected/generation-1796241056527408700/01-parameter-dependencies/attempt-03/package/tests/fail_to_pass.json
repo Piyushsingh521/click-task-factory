@@ -1,0 +1,109 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_empty_sequence_is_noop",
+    "requirements": [
+      "REQ-1",
+      "REQ-7"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_non_string_item_rejected",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_non_sequence_rejected",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_unknown_name_rejected",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_violation_raises_missing_parameter",
+    "requirements": [
+      "REQ-4",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_violation_exit_code_2",
+    "requirements": [
+      "REQ-5",
+      "REQ-8"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_satisfied_runs",
+    "requirements": [
+      "REQ-7"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_dependent_absent_no_error",
+    "requirements": [
+      "REQ-7"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_all_listed_needed",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_default_value_not_supplied",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_default_map_not_supplied",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_envvar_satisfies",
+    "requirements": [
+      "REQ-4",
+      "REQ-11"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_envvar_list_first_nonempty",
+    "requirements": [
+      "REQ-11"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_envvar_dependent_counts",
+    "requirements": [
+      "REQ-4",
+      "REQ-11"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_callback_not_called",
+    "requirements": [
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_help_unchanged",
+    "requirements": [
+      "REQ-9"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_argument_decorator_rejects",
+    "requirements": [
+      "REQ-10"
+    ]
+  }
+]

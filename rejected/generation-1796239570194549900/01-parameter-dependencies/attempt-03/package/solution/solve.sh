@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd /app
+git apply --check /solution/reference.patch
+git apply /solution/reference.patch

@@ -1,0 +1,111 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..4f4d5ad 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1067,6 +1067,13 @@ class Command:
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++        param_names = {param.name for param in self.params}
++        for param in self.params:
++            for name in getattr(param, "required_if", ()):
++                if not name or name == param.name or name not in param_names:
++                    raise ValueError(
++                        f"Invalid required_if reference {name!r} for parameter {param.name!r}"
++                    )
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1410,6 +1417,24 @@ class Command:
+             )
+             echo(style(message, fg="red"), err=True)
+ 
++        for param in self.params:
++            required_if = getattr(param, "required_if", ())
++            if not required_if:
++                continue
++
++            supplied = any(
++                (source := ctx.get_parameter_source(name)) is not None
++                and source is not ParameterSource.DEFAULT
++                for name in required_if
++            )
++            if not supplied:
++                continue
++
++            source = ctx.get_parameter_source(param.name)
++            value = ctx.params.get(param.name)
++            if source is ParameterSource.DEFAULT or param.value_is_missing(value):
++                raise MissingParameter(ctx=ctx, param=param)
++
+         if self.callback is not None:
+             return ctx.invoke(self.callback, **ctx.params)
+ 
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..9a57b6c 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -321,8 +321,29 @@ def _param_memo(f: t.Callable[..., t.Any], param: Parameter) -> None:
+         f.__click_params__.append(param)  # type: ignore
+ 
+ 
++def _normalize_required_if(
++    required_if: str | t.Sequence[str] | None,
++) -> tuple[str, ...]:
++    if required_if is None:
++        names: tuple[str, ...] = ()
++    elif isinstance(required_if, str):
++        names = (required_if,)
++    elif isinstance(required_if, t.Sequence):
++        names = tuple(required_if)
++    else:
++        raise TypeError("required_if must be a string, a sequence of strings, or None")
++
++    if any(not isinstance(name, str) for name in names):
++        raise TypeError("required_if names must be strings")
++
++    return tuple(dict.fromkeys(names))
++
++
+ def argument(
+-    *param_decls: str, cls: type[Argument] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Argument] | None = None,
++    required_if: str | t.Sequence[str] | None = None,
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an argument to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Argument`; all keyword
+@@ -343,14 +364,19 @@ def argument(
+         cls = Argument
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        param = cls(param_decls, **attrs)
++        param.required_if = _normalize_required_if(required_if)
++        _param_memo(f, param)
+         return f
+ 
+     return decorator
+ 
+ 
+ def option(
+-    *param_decls: str, cls: type[Option] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Option] | None = None,
++    required_if: str | t.Sequence[str] | None = None,
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an option to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Option`; all keyword
+@@ -371,7 +397,9 @@ def option(
+         cls = Option
+ 
+     def decorator(f: FC) -> FC:
+-        _param_memo(f, cls(param_decls, **attrs))
++        param = cls(param_decls, **attrs)
++        param.required_if = _normalize_required_if(required_if)
++        _param_memo(f, param)
+         return f
+ 
+     return decorator

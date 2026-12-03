@@ -1,0 +1,107 @@
+{
+  "slug": "option-requires-dependencies",
+  "axis": "parameter-dependencies",
+  "title": "Option-level requires dependencies between parameters",
+  "objective": "Allow an option to declare, by parameter name, other parameters that must also carry a supplied (non-default) value whenever that option is supplied, and reject the invocation with a usage error when a declared dependency is missing.",
+  "api": [
+    {
+      "owner": "src/click/core.py::Parameter",
+      "member": "Option.__init__ keyword 'requires'",
+      "signature": "requires: t.Sequence[str] | None = None (keyword-only addition to Option.__init__; no change to Argument or Parameter.__init__)",
+      "types": "Sequence of str parameter names, or None. A bare str is not accepted.",
+      "defaults": "None, meaning no dependencies. Behavior is unchanged when the default is used.",
+      "exceptions": "TypeError is raised at Option construction if requires is a str, bytes, or contains any non-str element. Unknown names are not checked at construction. UsageError is raised at invocation as described in REQ-4 and REQ-6.",
+      "exit_codes": "Unchanged for successful invocations (0). A dependency violation exits with code 2 through the standard UsageError handling.",
+      "help_behavior": "Unchanged. The requires setting does not alter --help output, usage line, or option listing."
+    },
+    {
+      "owner": "src/click/decorators.py::option",
+      "member": "option",
+      "signature": "(*param_decls: str, cls: type[Option] | None=None, **attrs: t.Any)",
+      "types": "Unchanged. requires is accepted through **attrs and forwarded unchanged to Option.",
+      "defaults": "Unchanged. Omitting requires is equivalent to requires=None.",
+      "exceptions": "Same TypeError rules as Option.__init__ for invalid requires values.",
+      "exit_codes": "Unchanged.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "src/click/decorators.py::argument",
+      "member": "argument",
+      "signature": "(*param_decls: str, cls: type[Argument] | None=None, **attrs: t.Any)",
+      "types": "Unchanged. requires is not a supported Argument keyword.",
+      "defaults": "Not applicable. Arguments have no requires default.",
+      "exceptions": "Passing requires to argument() is not applicable to the new behavior; existing unknown-keyword handling of Argument is unchanged.",
+      "exit_codes": "Unchanged.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "src/click/core.py::Context.invoke",
+      "member": "Context.invoke",
+      "signature": "(self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any)",
+      "types": "Unchanged.",
+      "defaults": "Unchanged.",
+      "exceptions": "Unchanged. Dependency checks run during command parsing and are not performed by Context.invoke.",
+      "exit_codes": "Unchanged.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "src/click/exceptions.py::MissingParameter",
+      "member": "MissingParameter",
+      "signature": "Unchanged.",
+      "types": "Unchanged. MissingParameter is not raised by the requires check.",
+      "defaults": "Not applicable.",
+      "exceptions": "Not applicable. The requires violation raises UsageError, not MissingParameter.",
+      "exit_codes": "Unchanged.",
+      "help_behavior": "Unchanged."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "Option accepts a keyword-only 'requires' argument defaulting to None. Argument does not accept it as a supported keyword. The argument() and option() decorators forward it unchanged."
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "requires values are Parameter.name strings (for example 'output_dir'), not flag spellings such as '--output-dir'. Passing a single str, bytes, or a sequence containing non-str items raises TypeError at Option construction."
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "An option counts as supplied only when its value source is COMMANDLINE or ENVIRONMENT. Values taken from DEFAULT do not trigger any dependency check. When requires is None or empty, behavior is unchanged."
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "When a supplied option declares requires, each named parameter must have a value source of COMMANDLINE or ENVIRONMENT. A named parameter whose value source is DEFAULT is treated as missing. If any named parameter is missing, UsageError is raised with the message \"Option '<opt>' requires '<dep>'.\", where <opt> is the first flag of the supplied option and <dep> is the first flag of the missing parameter, or its name if it has no flags."
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "The dependency check runs after all parameters have been processed and before the command callback or any non-eager callback is invoked. Eager parameter callbacks that already ran are not rolled back."
+    },
+    {
+      "id": "REQ-6",
+      "behavior": "If a name in requires does not match any parameter of the command at invocation time, RuntimeError is raised with a message naming the unknown parameter and the option that declared it. This is checked only when the option is supplied."
+    },
+    {
+      "id": "REQ-7",
+      "behavior": "When several dependencies of one supplied option are missing, the first missing name in the order given in requires is reported. Only one UsageError is raised per invocation."
+    },
+    {
+      "id": "REQ-8",
+      "behavior": "Dependencies are not transitive. If option A requires B and B requires C, supplying A checks only B. C is checked only when B is supplied."
+    },
+    {
+      "id": "REQ-9",
+      "behavior": "Exit behavior: a UsageError from this check is handled by the existing usage error path, printing the usage line and error to stderr and exiting with code 2. Successful invocations still exit with code 0. The RuntimeError in REQ-6 is not converted to an exit code and propagates as an uncaught exception."
+    },
+    {
+      "id": "REQ-10",
+      "behavior": "--help output is unchanged for all commands, including options that declare requires. The requires values are not shown in help text, and the usage line is unchanged."
+    }
+  ],
+  "baseline_symbols": [
+    "src/click/core.py::Parameter",
+    "src/click/decorators.py::option",
+    "src/click/decorators.py::argument",
+    "src/click/exceptions.py::MissingParameter",
+    "src/click/core.py::Context.invoke"
+  ]
+}

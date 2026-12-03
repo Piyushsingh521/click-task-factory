@@ -1,0 +1,6 @@
+[
+  "tests/test_formatting.py::test_help_formatter_write_usage",
+  "tests/test_options.py::test_choice_usage_rendering",
+  "/tests/test_feature.py::test_legacy_standalone_command_help_output",
+  "/tests/test_feature.py::test_legacy_command_missing_argument_shows_usage"
+]

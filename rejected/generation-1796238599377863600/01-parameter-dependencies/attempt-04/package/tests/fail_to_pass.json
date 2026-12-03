@@ -1,0 +1,112 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_default_is_empty_tuple",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_accepts_sequence_and_stores_tuple",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_rejects_bare_string",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_rejects_non_str_element",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_rejects_empty_name",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_rejected_on_argument",
+    "requirements": [
+      "REQ-9"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_attribute_read_only",
+    "requirements": [
+      "REQ-12"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_satisfied_dependency_runs",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_missing_dependency_usage_error",
+    "requirements": [
+      "REQ-4",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_value_does_not_count_as_supplied",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_target_does_not_satisfy",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_envvar_counts_as_supplied",
+    "requirements": [
+      "REQ-3",
+      "REQ-11"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_envvar_target_satisfies",
+    "requirements": [
+      "REQ-11"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_unknown_dependency_runtime_error",
+    "requirements": [
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_violation_runs_no_callback",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_first_violation_params_order",
+    "requirements": [
+      "REQ-8"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_non_transitive_chain",
+    "requirements": [
+      "REQ-7"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_unchanged",
+    "requirements": [
+      "REQ-10"
+    ]
+  }
+]

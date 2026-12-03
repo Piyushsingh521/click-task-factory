@@ -1,0 +1,33 @@
+{
+  "axis": "completion",
+  "attempt": 4,
+  "max_retries": 4,
+  "reason": {
+    "stage": "Harbor gates",
+    "exception_type": "GateRejected",
+    "mode": "nop",
+    "reward": 0.0,
+    "pytest_exit": 1,
+    "exception_counts": {
+      "TypeError": 1,
+      "AssertionError": 6
+    },
+    "failing_cases": [
+      "/tests/test_feature.py::test_legacy_completion_output_is_newline_joined",
+      "/tests/test_feature.py::test_max_completions_defaults_to_none",
+      "/tests/test_feature.py::test_complete_limits_output_without_changing_candidates",
+      "/tests/test_feature.py::test_complete_returns_all_available_items_or_empty_string",
+      "/tests/test_feature.py::test_invalid_max_completions_values_raise_value_error",
+      "/tests/test_feature.py::test_none_max_completions_keeps_unlimited_newline_joining",
+      "/tests/test_feature.py::test_help_does_not_expose_max_completions"
+    ],
+    "stdout_tail": "r\n    assert hasattr(ShellComplete, \"max_completions\")\nE   AssertionError: assert False\nE    +  where False = hasattr(ShellComplete, 'max_completions')\n__________ test_none_max_completions_keeps_unlimited_newline_joining ___________\n/tests/test_feature.py:65: in test_none_max_completions_keeps_unlimited_newline_joining\n    assert hasattr(ShellComplete, \"max_completions\")\nE   AssertionError: assert False\nE    +  where False = hasattr(ShellComplete, 'max_completions')\n__________________ test_help_does_not_expose_max_completions ___________________\n/tests/test_feature.py:72: in test_help_does_not_expose_max_completions\n    assert hasattr(ShellComplete, \"max_completions\")\nE   AssertionError: assert False\nE    +  where False = hasattr(ShellComplete, 'max_completions')\n=========================== short test summary info ============================\nFAILED ::test_legacy_completion_output_is_newline_joined - TypeError: ShellCo...\nFAILED ::test_max_completions_defaults_to_none - AssertionError: assert False\nFAILED ::test_complete_limits_output_without_changing_candidates - AssertionE...\nFAILED ::test_complete_returns_all_available_items_or_empty_string - Assertio...\nFAILED ::test_invalid_max_completions_values_raise_value_error - AssertionErr...\nFAILED ::test_none_max_completions_keeps_unlimited_newline_joining - Assertio...\nFAILED ::test_help_does_not_expose_max_completions - AssertionError: assert F...\n========================= 7 failed, 10 passed in 0.36s =========================\n",
+    "observed": {
+      "nop": 0.0,
+      "oracle": 0.0
+    },
+    "message": "nop: missing cases or regression failure"
+  },
+  "duration_seconds": 187.56,
+  "evidence": "evidence/runs/generation-1796298056147329400/01-completion/attempt-04"
+}

@@ -1,0 +1,12 @@
+{
+  "axis": "input-sources",
+  "attempt": 3,
+  "max_retries": 4,
+  "reason": {
+    "stage": "reference patch",
+    "exception_type": "ValueError",
+    "message": "Source edit is ambiguous or a no-op: src/click/core.py (matches=0, before='        required: bool | None = None,\\n        **attrs: t.Any,\\n    ) -> None:\\n        if required is None:')"
+  },
+  "duration_seconds": 27.695,
+  "evidence": "evidence/runs/generation-1796294465347861500/01-input-sources/attempt-03"
+}

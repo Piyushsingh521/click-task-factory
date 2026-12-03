@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 1,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "LLMError",
+    "message": "tests: response did not validate. Issues: response (json_invalid)."
+  },
+  "duration_seconds": 270.333,
+  "evidence": "evidence/runs/generation-1796232105254406400/01-parameter-dependencies/attempt-01"
+}

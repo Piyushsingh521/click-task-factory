@@ -1,0 +1,121 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_option_requires_is_stored_as_a_tuple",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_option_requires_defaults_to_an_empty_tuple",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_argument_requires_is_supported",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_invalid_option_requires_names_are_rejected",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_unknown_option_dependency_is_rejected_when_command_is_built",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_ambiguous_option_dependency_is_rejected_when_command_is_built",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_option_dependency_requires_explicit_command_line_presence",
+    "requirements": [
+      "REQ-1",
+      "REQ-4",
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_source_does_not_activate_option_dependencies",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_map_source_activates_option_dependencies",
+    "requirements": [
+      "REQ-2",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_environment_source_activates_option_dependencies",
+    "requirements": [
+      "REQ-2",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_explicit_empty_string_activates_option_dependencies",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_explicit_false_flag_activates_option_dependencies",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_argument_dependency_is_checked_when_argument_is_explicit",
+    "requirements": [
+      "REQ-1",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_expose_value_false_parameter_can_satisfy_a_dependency",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_dependency_validation_uses_command_parameter_order",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_dependency_validation_uses_declaration_order",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_prompt_source_activates_option_dependencies",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_dependency_cycles_are_allowed_when_all_parameters_are_supplied",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_bypasses_dependencies_without_changing_help_output",
+    "requirements": [
+      "REQ-6"
+    ]
+  }
+]

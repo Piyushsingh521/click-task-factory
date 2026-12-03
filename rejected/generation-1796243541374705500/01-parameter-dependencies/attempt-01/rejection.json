@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 4,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "LLMError",
+    "message": "spec: response did not validate. Issues: missing or unusable response."
+  },
+  "duration_seconds": 64.723,
+  "evidence": "evidence/runs/generation-1796243541374705500/01-parameter-dependencies/attempt-01"
+}

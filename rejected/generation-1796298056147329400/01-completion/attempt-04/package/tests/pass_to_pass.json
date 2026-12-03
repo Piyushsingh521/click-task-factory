@@ -1,0 +1,5 @@
+[
+  "tests/test_shell_completion.py::test_completion_item_data",
+  "tests/test_shell_completion.py::test_full_complete",
+  "/tests/test_feature.py::test_legacy_completion_output_is_newline_joined"
+]

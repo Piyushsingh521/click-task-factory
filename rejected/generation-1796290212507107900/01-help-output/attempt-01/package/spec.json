@@ -1,0 +1,41 @@
+{
+  "slug": "recursive-group-help",
+  "axis": "help-output",
+  "title": "Recursive Group Help",
+  "objective": "Let users inspect a Click group's registered commands and their nested commands from one help invocation, without executing command callbacks.",
+  "api": [
+    {
+      "owner": "click.core.Group",
+      "member": "format_help_all",
+      "signature": "(self, ctx: Context, formatter: HelpFormatter) -> None",
+      "types": "The method writes help text into the supplied HelpFormatter and returns None. It uses the existing help format for the group and each registered descendant command.",
+      "defaults": "No parameter defaults. The generated --help-all option is available on Group instances when add_help_option is True; it is absent when add_help_option is False.",
+      "exceptions": "Exceptions raised while generating the group's or a descendant's help propagate unchanged. Command callbacks are not invoked.",
+      "exit_codes": "Invoking --help-all exits with status 0 when help generation succeeds. A usage error, including use of --help-all on a non-Group command or on a Group with add_help_option=False, exits with status 2.",
+      "help_behavior": "A Group's standard --help output remains the normal group help and documents --help-all. Invoking --help-all prints the group's normal help followed by each registered descendant's normal help, in depth-first registration order. Each descendant section is headed by Command: followed by its fully qualified command path. Existing --help behavior and output are otherwise unchanged."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "When add_help_option is True, each Group accepts the generated --help-all flag as a help action. It prints the group's normal help followed by help for every registered descendant command, traversing nested groups depth first and preserving registration order among siblings."
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "The --help-all output uses each command's existing help formatting and locale behavior. It begins with the group's normal help; each descendant's help is preceded by a separate heading in the exact form Command: <fully qualified command path>. Help generation does not invoke command callbacks."
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "Group.format_help_all(self, ctx: Context, formatter: HelpFormatter) -> None writes the output described above into formatter and returns None. Exceptions raised while generating any included help propagate unchanged."
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "A successful --help-all invocation exits with status 0. A Group with add_help_option=False does not accept --help-all; a non-Group command does not accept it either. In either case, invoking the unavailable flag produces the standard Click usage error and exits with status 2. The existing --help action continues to exit with status 0 and otherwise retains its existing output and behavior."
+    }
+  ],
+  "baseline_symbols": [
+    "src/click/core.py::Command.format_help",
+    "src/click/core.py::Context.make_formatter",
+    "src/click/formatting.py::HelpFormatter"
+  ]
+}

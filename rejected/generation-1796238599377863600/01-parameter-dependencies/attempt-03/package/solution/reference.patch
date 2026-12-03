@@ -1,0 +1,25 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7950c58 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2344,6 +2344,7 @@ class Parameter(ABC):
+         multiple: bool = False,
+         metavar: str | None = None,
+         expose_value: bool = True,
++        requires: cabc.Sequence[str] | None = None,
+         is_eager: bool = False,
+         envvar: str | cabc.Sequence[str] | None = None,
+         shell_complete: t.Callable[
+@@ -2353,6 +2354,12 @@ class Parameter(ABC):
+         deprecated: bool | str = False,
+         help: str | None = None,
+     ) -> None:
++        if requires is not None:
++            if isinstance(requires, str) or not all(isinstance(r, str) for r in requires):
++                raise TypeError("'requires' must be a sequence of parameter names.")
++            if any(not r for r in requires):
++                raise ValueError("'requires' entries must be non-empty.")
++        self.requires: tuple[str, ...] = tuple(requires or ())
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+         )

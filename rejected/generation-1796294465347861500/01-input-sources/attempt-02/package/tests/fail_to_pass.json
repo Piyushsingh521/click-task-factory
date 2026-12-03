@@ -1,0 +1,47 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_join_sequence_values_in_order_and_keep_whitespace",
+    "requirements": [
+      "REQ-1",
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_join_empty_values_resolves_to_default",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_parameter_constructor_accepts_envvar_joiner",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_single_envvar_is_unchanged_by_joiner",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_joined_environment_value_still_uses_type_conversion",
+    "requirements": [
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_invalid_envvar_joiner_is_rejected_by_constructors",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_joiner_is_accepted_by_option_decorator_and_hidden_from_help",
+    "requirements": [
+      "REQ-1",
+      "REQ-4"
+    ]
+  }
+]

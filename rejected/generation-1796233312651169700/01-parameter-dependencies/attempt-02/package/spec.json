@@ -1,0 +1,95 @@
+{
+  "slug": "option-requires-dependency",
+  "axis": "parameter-dependencies",
+  "title": "Declare required co-supplied parameters on an option",
+  "objective": "Allow an option to declare, by parameter name, other parameters of the same command that must also be supplied whenever that option is supplied on the command line, so that a usage error is raised before the command callback runs when a declared companion is missing.",
+  "api": [
+    {
+      "owner": "src/click/core.py::Option",
+      "member": "requires",
+      "signature": "Option.__init__(self, ..., requires: t.Sequence[str] | None = None, ...) -> None; new keyword-only-compatible attribute 'requires' stored as tuple[str, ...]",
+      "types": "requires: Sequence[str] | None; stored attribute type tuple[str, ...]; each element is a non-empty str equal to the name (dest) of another Parameter on the same Command",
+      "defaults": "None, which stores an empty tuple; no dependency is enforced when unset or empty",
+      "exceptions": "TypeError raised at Option construction if requires is not None and is a str, is not iterable of str, or contains an empty string. RuntimeError raised during parsing if an element names no parameter of the owning command. MissingParameter (a UsageError subclass) raised during parsing when this option is supplied on the command line and a named companion is not supplied (see REQ-2).",
+      "exit_codes": "Unchanged for successful parses (exit 0 when the callback returns normally). When MissingParameter is raised, the standard usage-error path applies and the process exits with status 2 under standalone mode. Behavior is otherwise unchanged.",
+      "help_behavior": "Unchanged: --help output does not list the requires declaration and its text is not altered for this option."
+    },
+    {
+      "owner": "src/click/decorators.py::option",
+      "member": "requires",
+      "signature": "option(*param_decls: str, cls: type[Option] | None=None, requires: t.Sequence[str] | None = None, **attrs: t.Any) -> Callable[[FC], FC]; the 'requires' keyword is forwarded to Option unchanged",
+      "types": "requires: Sequence[str] | None",
+      "defaults": "None, identical to Option.requires",
+      "exceptions": "Same as Option.__init__ for requires; all other keyword arguments are unchanged.",
+      "exit_codes": "Not applicable; decorator attaches a parameter and does not exit.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "src/click/core.py::Parameter",
+      "member": "requires",
+      "signature": "Parameter has no new method; the requires attribute is only defined on Option and is not applicable to Argument",
+      "types": "Not applicable",
+      "defaults": "Not applicable",
+      "exceptions": "Not applicable",
+      "exit_codes": "Not applicable",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "src/click/exceptions.py::MissingParameter",
+      "member": "MissingParameter (raised for unmet requires)",
+      "signature": "Existing constructor unchanged; raised with param set to the Option whose companion is missing and param_type='parameter' for the missing companion's declaration",
+      "types": "param: Parameter | None; param_type: str",
+      "defaults": "Unchanged from baseline.",
+      "exceptions": "Raised as MissingParameter; the message names both the supplying option and each missing companion.",
+      "exit_codes": "Exit status 2 in standalone mode, unchanged from the existing UsageError path.",
+      "help_behavior": "Not applicable."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "Option accepts a new optional keyword 'requires'. When omitted or None, the option has no companion dependency and every parse outcome is identical to the baseline Option behavior. Argument and Parameter signatures are unchanged."
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "When an option with a non-empty requires tuple is supplied on the command line, every named companion must also be supplied on the command line or the parse fails. A companion counts as supplied only if its value source is the command line; defaults, environment variables, and default_map values do not satisfy the requirement."
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "If the option is not supplied on the command line, requires is not evaluated and no error is raised even if companions are absent."
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "When one or more companions are missing under REQ-2, the parser raises MissingParameter whose message lists every missing companion name in declaration order, and the error is raised before the command callback is invoked."
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "Option.__init__ raises TypeError when requires is not None and is a str, is not a sequence of strings, or contains an empty string. The check runs at construction and does not inspect the owning command."
+    },
+    {
+      "id": "REQ-6",
+      "behavior": "Unknown companion names are not detected at construction. During parsing, an element of requires that matches no parameter name on the owning command raises RuntimeError, and this is not converted to a usage error."
+    },
+    {
+      "id": "REQ-7",
+      "behavior": "Dependencies are not transitive: if option A requires B and B requires C, supplying A alone fails only because B is missing; C is evaluated only when B is supplied on the command line."
+    },
+    {
+      "id": "REQ-8",
+      "behavior": "Exit codes and help output are unchanged. A successful parse exits 0 when the callback returns; the REQ-4 failure uses the existing usage-error exit status 2; --help text does not mention requires."
+    },
+    {
+      "id": "REQ-9",
+      "behavior": "Behavior of the existing shared-parameter default resolution, as exercised by tests/test_defaults.py::test_shared_param_prefers_first_default, is unchanged; a requires declaration does not alter which default wins for shared parameter names."
+    },
+    {
+      "id": "REQ-10",
+      "behavior": "Behavior of Choice argument metavar rendering, as exercised by tests/test_basic.py::test_choice_argument_optional_metavar, is unchanged; requires has no effect on metavars or help formatting."
+    }
+  ],
+  "baseline_symbols": [
+    "src/click/core.py::Parameter",
+    "src/click/exceptions.py::MissingParameter",
+    "src/click/decorators.py::option"
+  ]
+}

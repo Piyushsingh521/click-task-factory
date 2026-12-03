@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 3,
+  "reason": {
+    "stage": "spec",
+    "exception_type": "LLMError",
+    "message": "spec: provider call failed (UnsupportedParamsError)."
+  },
+  "duration_seconds": 16.753,
+  "evidence": "evidence/runs/generation-1796156238448441400/01-parameter-dependencies/attempt-01"
+}

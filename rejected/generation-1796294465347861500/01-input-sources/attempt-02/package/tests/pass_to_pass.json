@@ -1,0 +1,5 @@
+[
+  "tests/test_options.py::test_missing_envvar_sequence",
+  "tests/test_defaults.py::test_default_map_source",
+  "/tests/test_feature.py::test_default_sequence_envvar_uses_first_nonempty"
+]

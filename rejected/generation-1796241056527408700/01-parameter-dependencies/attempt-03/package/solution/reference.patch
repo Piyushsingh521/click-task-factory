@@ -1,0 +1,29 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..3191137 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2998,6 +2998,7 @@ class Option(Parameter):
+         hidden: bool = False,
+         show_choices: bool = True,
+         show_envvar: bool = False,
++        requires: cabc.Sequence[str] | None = None,
+         deprecated: bool | str = False,
+         **attrs: t.Any,
+     ) -> None:
+@@ -3054,6 +3055,16 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if requires is None:
++            self.requires: tuple[str, ...] = ()
++        else:
++            if isinstance(requires, str) or not all(
++                isinstance(name, str) for name in requires
++            ):
++                raise TypeError("'requires' must be a sequence of parameter names.")
++
++            self.requires = tuple(requires)
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 

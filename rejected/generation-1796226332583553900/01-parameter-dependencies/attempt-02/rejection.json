@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 2,
+  "max_retries": 1,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "LLMError",
+    "message": "tests: response did not validate. Issues: pass_to_pass (too_long)."
+  },
+  "duration_seconds": 851.344,
+  "evidence": "evidence/runs/generation-1796226332583553900/01-parameter-dependencies/attempt-02"
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "completion-type-fallback",
+  "axis": "completion",
+  "title": "Fall back to type completions when a custom provider defers",
+  "objective": "Allow a parameter's custom completion callback to defer to its parameter type when it has no context-specific candidates, while preserving the distinction between deferring and intentionally returning no completions.",
+  "api": [
+    {
+      "owner": "click.core.Parameter",
+      "member": "shell_complete",
+      "signature": "(self, ctx: Context, incomplete: str) -> list[CompletionItem]",
+      "types": "The configured custom completion callback may return list[CompletionItem] or None. The public method continues to return list[CompletionItem]. When the callback returns None, the method obtains the result from self.type.shell_complete(ctx, self, incomplete).",
+      "defaults": "Unchanged. If no custom callback is configured, completion continues to use the parameter type.",
+      "exceptions": "Exceptions raised by the custom callback or the parameter type's shell_complete method propagate unchanged. No exception is raised solely because the custom callback returns None.",
+      "exit_codes": "Unchanged. Completion command exit codes and completion protocol status are not altered by fallback.",
+      "help_behavior": "Unchanged. Command and parameter help output is not altered."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "When a parameter has a custom completion callback and that callback returns None, Parameter.shell_complete(ctx, incomplete) must call the parameter type's shell_complete method with the same ctx, the parameter itself, and the same incomplete string, then return that method's result."
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "A custom callback result of an empty list means that the callback intentionally supplies no candidates: return the empty list without calling the parameter type's shell_complete method. A non-empty list is returned unchanged and also does not invoke the type completion method."
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "If no custom completion callback is configured, behavior is unchanged: Parameter.shell_complete(ctx, incomplete) obtains candidates from the parameter type's shell_complete(ctx, parameter, incomplete)."
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "The completion callback and parameter type are each invoked at most once for a single Parameter.shell_complete call. Exceptions from whichever is invoked propagate unchanged; fallback does not catch or transform them."
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "CLI completion output, candidate formatting, completion exit codes, and --help behavior are unchanged except that candidates returned by the parameter type are used when a custom callback returns None."
+    }
+  ],
+  "baseline_symbols": [
+    "src/click/core.py::Parameter.shell_complete",
+    "src/click/types.py::ParamType.shell_complete"
+  ]
+}

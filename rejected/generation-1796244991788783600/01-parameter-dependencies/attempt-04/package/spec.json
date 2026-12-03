@@ -1,0 +1,49 @@
+{
+  "slug": "conditional-option-requirements",
+  "axis": "parameter-dependencies",
+  "title": "Conditional option requirements",
+  "objective": "Allow an option to declare other options that must also be supplied when it is explicitly activated, with deterministic validation before the command callback runs.",
+  "api": [
+    {
+      "owner": "click.option",
+      "member": "requires keyword",
+      "signature": "click.option(*param_decls: str, cls: type[Option] | None = None, requires: str | Sequence[str] = (), **attrs: Any) -> Callable[[FC], FC]",
+      "types": "requires is either one callback parameter name as a str or a sequence of callback parameter names. Each name must identify a different Option on the same command. A string is treated as one name, not as a sequence of characters.",
+      "defaults": "requires defaults to (). Existing behavior is unchanged when requires is omitted or empty.",
+      "exceptions": "When the command is constructed, an unknown name, a name identifying an Argument rather than an Option, or a self-reference raises ValueError with message `requires for parameter '<trigger>' must name a different option on the same command: '<target>'`. A repeated target name raises ValueError with message `requires for parameter '<trigger>' contains duplicate option '<target>'`.",
+      "exit_codes": "A missing required option during CLI invocation exits with code 2. Successful invocation and other exit codes are unchanged.",
+      "help_behavior": "--help exits with code 0 and displays the existing help output unchanged; it does not check option requirements."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "The requires keyword accepts one callback parameter name or a sequence of names. Names are resolved against Option parameters attached to the same command; names are not option flag spellings. An empty sequence declares no dependencies. Invalid names and duplicate names raise the ValueError exceptions and messages specified in the API contract."
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "A requiring option is activated only when its effective value is not None and its parameter source is COMMANDLINE, ENVIRONMENT, or PROMPT. Values sourced from DEFAULT or DEFAULT_MAP do not activate it. A required option is satisfied only when its effective value is not None and its source is COMMANDLINE, ENVIRONMENT, or PROMPT."
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "After parameter values and prompts have been resolved, but before the command callback runs, check active requiring options in command parameter declaration order and each option's requires names in their declared order. Stop at the first unsatisfied dependency."
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "For the first unsatisfied dependency, raise click.MissingParameter with the target Option as param, the current Context as ctx, param_type='option', and message `Option '<trigger-name>' requires option '<target-name>'.` The command callback is not invoked."
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "A CLI invocation that fails this dependency check renders the normal Click usage line followed by `Error: Option '<trigger-name>' requires option '<target-name>'.` and exits with code 2. Successful invocation behavior and exit codes are unchanged."
+    },
+    {
+      "id": "REQ-6",
+      "behavior": "Displaying --help does not evaluate requires relationships, even if the invocation also supplies an option that would otherwise activate a dependency. Help output remains unchanged and exits with code 0."
+    }
+  ],
+  "baseline_symbols": [
+    "src/click/core.py::Parameter",
+    "src/click/exceptions.py::MissingParameter",
+    "src/click/decorators.py::option"
+  ]
+}

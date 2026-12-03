@@ -1,0 +1,79 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_option_dependency_missing_reports_dependency_and_skips_callback",
+    "requirements": [
+      "REQ-1",
+      "REQ-2",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_option_dependencies_report_first_missing_in_declared_order",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_option_dependency_supplied_on_command_line_succeeds",
+    "requirements": [
+      "REQ-1",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_option_dependency_environment_and_default_map_sources_count_as_supplied",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_prompt_source_counts_as_a_supplied_dependency",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_ordinary_default_does_not_supply_a_dependency",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_source_for_requiring_parameter_does_not_activate_dependencies",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_argument_can_require_an_option_and_accept_a_supplied_dependency",
+    "requirements": [
+      "REQ-1",
+      "REQ-2",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_argument_can_require_another_argument",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_invalid_option_dependency_declarations_are_rejected_on_construction",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_invalid_argument_dependency_declarations_are_rejected_on_construction",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_is_unchanged_and_does_not_validate_dependencies",
+    "requirements": [
+      "REQ-5"
+    ]
+  }
+]

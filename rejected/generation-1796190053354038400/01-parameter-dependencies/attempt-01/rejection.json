@@ -1,0 +1,12 @@
+{
+  "axis": "parameter-dependencies",
+  "attempt": 1,
+  "max_retries": 1,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Generated tests must import the public CliRunner"
+  },
+  "duration_seconds": 42.469,
+  "evidence": "evidence/runs/generation-1796190053354038400/01-parameter-dependencies/attempt-01"
+}

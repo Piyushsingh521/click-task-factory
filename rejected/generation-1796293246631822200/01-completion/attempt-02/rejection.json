@@ -1,0 +1,12 @@
+{
+  "axis": "completion",
+  "attempt": 2,
+  "max_retries": 4,
+  "reason": {
+    "stage": "tests",
+    "exception_type": "ValueError",
+    "message": "Feature manifest must cover exactly the locked requirements"
+  },
+  "duration_seconds": 31.732,
+  "evidence": "evidence/runs/generation-1796293246631822200/01-completion/attempt-02"
+}

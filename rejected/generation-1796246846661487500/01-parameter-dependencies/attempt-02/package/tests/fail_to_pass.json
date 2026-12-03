@@ -1,0 +1,113 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_option_requirement_reports_usage_error",
+    "requirements": [
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_option_requirement_direct_invoke_raises_missing_parameter",
+    "requirements": [
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_command_line_dependency_value_satisfies_requirement",
+    "requirements": [
+      "REQ-1",
+      "REQ-2",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_environment_variable_dependency_value_satisfies_requirement",
+    "requirements": [
+      "REQ-1",
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_map_dependency_value_satisfies_requirement",
+    "requirements": [
+      "REQ-1",
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_prompt_dependency_value_satisfies_requirement",
+    "requirements": [
+      "REQ-1",
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_ordinary_default_does_not_satisfy_dependency",
+    "requirements": [
+      "REQ-2",
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_ordinary_default_dependent_does_not_activate_requirement",
+    "requirements": [
+      "REQ-1",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_dependencies_are_checked_in_declared_order",
+    "requirements": [
+      "REQ-2",
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requirement_checks_do_not_report_unactivated_transitive_dependency",
+    "requirements": [
+      "REQ-2",
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_argument_requirement_accepts_string_dependency",
+    "requirements": [
+      "REQ-1",
+      "REQ-2",
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_bypasses_requirements_and_does_not_change_help_text",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_invalid_requires_value_type_is_rejected",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_invalid_requires_sequence_entry_is_rejected",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_unknown_and_self_requirements_are_rejected_when_command_is_constructed",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_does_not_enforce_runtime_requirements",
+    "requirements": [
+      "REQ-5"
+    ]
+  }
+]

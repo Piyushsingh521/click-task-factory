@@ -1,0 +1,77 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_is_forwarded_and_declares_a_dependency",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_defaults_to_no_dependencies",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_requires_rejects_malformed_entries",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_command_rejects_unknown_self_and_argument_dependencies",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_missing_dependency_has_the_missing_parameter_and_current_context",
+    "requirements": [
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_cli_dependency_error_has_status_two_and_skips_callback",
+    "requirements": [
+      "REQ-4",
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_source_does_not_satisfy_but_default_map_does",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_default_map_source_does_not_trigger_a_dependency",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_environment_sources_trigger_and_satisfy_dependencies",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_prompt_source_triggers_dependency_check",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_first_unsatisfied_dependency_is_reported_in_declaration_order",
+    "requirements": [
+      "REQ-3",
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_is_unchanged_and_does_not_check_dependencies",
+    "requirements": [
+      "REQ-5"
+    ]
+  }
+]
