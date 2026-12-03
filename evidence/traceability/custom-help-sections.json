@@ -1,0 +1,152 @@
+{
+  "slug": "custom-help-sections",
+  "axis": "help-output",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "`Command` and its subclasses accept the `help_sections` keyword parameter with the signature, type, and default stated in the public API.",
+      "tests": [
+        "/tests/test_feature.py::test_help_sections_constructor_signature_and_default",
+        "/tests/test_feature.py::test_group_accepts_help_sections"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "For each configured `(heading, body)` pair, help output contains the heading followed by its body, preserving the configured order and preserving duplicate headings.",
+      "tests": [
+        "/tests/test_feature.py::test_help_sections_preserve_order_and_duplicates"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "Custom sections appear after options and before the command epilog. If there are no options, arguments, or epilog, configured sections still appear in help output.",
+      "tests": [
+        "/tests/test_feature.py::test_help_sections_follow_options_and_precede_epilog",
+        "/tests/test_feature.py::test_help_sections_render_without_user_options_arguments_or_epilog"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "Each body wraps according to the active help formatter width. An empty body produces a heading without body text.",
+      "tests": [
+        "/tests/test_feature.py::test_help_sections_wrap_at_active_help_width",
+        "/tests/test_feature.py::test_help_sections_empty_body_displays_heading_without_body_text"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "When `help_sections` is empty or omitted, help output is unchanged from the baseline.",
+      "tests": [
+        "/tests/test_feature.py::test_empty_help_sections_preserve_default_output"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "behavior": "The behavior and exit status of `--help` remain unchanged apart from the added sections: successful help exits with status 0, and existing usage-error exit statuses are unchanged.",
+      "tests": [
+        "/tests/test_feature.py::test_help_sections_preserve_help_and_usage_error_statuses"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "behavior": "`--help` option availability, spelling, and help text are unchanged. When help is disabled, this feature does not add a help option.",
+      "tests": [
+        "/tests/test_feature.py::test_help_sections_do_not_change_help_option_behavior"
+      ]
+    }
+  ],
+  "gates_file": "evidence/runs/generation-1796291791040238000/01-help-output/attempt-01/gates.json",
+  "duration_seconds": 648.746,
+  "gates": [
+    {
+      "mode": "nop",
+      "reward": 0.0,
+      "duration_seconds": 94.965,
+      "counts": {
+        "feature": {
+          "passed": 0,
+          "total": 10
+        },
+        "regression": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "mode": "oracle",
+      "reward": 1.0,
+      "duration_seconds": 92.473,
+      "counts": {
+        "feature": {
+          "passed": 10,
+          "total": 10
+        },
+        "regression": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.9,
+      "duration_seconds": 89.159,
+      "counts": {
+        "feature": {
+          "passed": 9,
+          "total": 10
+        },
+        "regression": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.9,
+      "duration_seconds": 86.72,
+      "counts": {
+        "feature": {
+          "passed": 9,
+          "total": 10
+        },
+        "regression": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.9,
+      "duration_seconds": 84.754,
+      "counts": {
+        "feature": {
+          "passed": 9,
+          "total": 10
+        },
+        "regression": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.9,
+      "duration_seconds": 81.865,
+      "counts": {
+        "feature": {
+          "passed": 9,
+          "total": 10
+        },
+        "regression": {
+          "passed": 3,
+          "total": 3
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..4ecff86 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -10,6 +10,7 @@ import sys
+ import tempfile
+ import typing as t
+ from types import TracebackType
++from types import TracebackType
+ 
+ from . import _compat
+ from . import formatting
+@@ -314,6 +315,69 @@ class Result:
+         return f"<{type(self).__name__} {exc_str}>"
+ 
+ 
++class CliSession:
++    """Track the results of invocations made through a runner session."""
++
++    def __init__(self, runner: CliRunner) -> None:
++        self._runner = runner
++        self._results: list[Result] = []
++        self._entered = False
++        self._active = False
++
++    def __enter__(self) -> CliSession:
++        if self._entered:
++            raise RuntimeError("A CLI session can only be entered once.")
++
++        self._entered = True
++        self._active = True
++        return self
++
++    def invoke(
++        self,
++        cli: Command,
++        args: str | cabc.Sequence[str] | None = None,
++        input: str | bytes | t.IO[t.Any] | None = None,
++        env: cabc.Mapping[str, str | None] | None = None,
++        catch_exceptions: bool | None = None,
++        color: bool = False,
++        **extra: t.Any,
++    ) -> Result:
++        if not self._active:
++            raise RuntimeError("A CLI session must be active to invoke a command.")
++
++        result = self._runner.invoke(
++            cli,
++            args=args,
++            input=input,
++            env=env,
++            catch_exceptions=catch_exceptions,
++            color=color,
++            **extra,
++        )
++        self._results.append(result)
++        return result
++
++    @property
++    def results(self) -> tuple[Result, ...]:
++        return tuple(self._results)
++
++    @property
++    def last_result(self) -> Result | None:
++        if not self._results:
++            return None
++
++        return self._results[-1]
++
++    def __exit__(
++        self,
++        exc_type: type[BaseException] | None,
++        exc_value: BaseException | None,
++        traceback: TracebackType | None,
++    ) -> bool:
++        self._active = False
++        return False
++
++
+ class CliRunner:
+     """The CLI runner provides functionality to invoke a Click command line
+     script for unittesting purposes in a isolated environment.  This only
+@@ -378,6 +442,10 @@ class CliRunner:
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
+ 
++    def session(self) -> CliSession:
++        """Create a session for tracking results from multiple invocations."""
++        return CliSession(self)
++
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+         for it.  The default is the `name` attribute or ``"root"`` if not

@@ -1,0 +1,135 @@
+{
+  "slug": "invocation-sessions",
+  "axis": "testing-sessions",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "CliRunner.session() must provide a context manager whose active session is bound to the runner that created it. A session can be entered only once, and invoke is permitted only between successful entry and exit.",
+      "tests": [
+        "/tests/test_feature.py::test_session_state_lifecycle"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "Each active-session invoke call must use the same command invocation semantics as the bound runner's CliRunner.invoke, including argument handling, input, environment overrides, color, extra keyword arguments, exception catching, output capture, and Result contents.",
+      "tests": [
+        "/tests/test_feature.py::test_session_invocation_matches_runner"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "The session must record each Result returned by invoke in call order. Its results property returns an immutable tuple snapshot, and last_result returns the newest recorded Result or None when the session has recorded none. An invocation that raises rather than returning a Result must not add an entry.",
+      "tests": [
+        "/tests/test_feature.py::test_session_tracks_results_and_exceptions"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "Leaving the session context must not suppress an exception raised in the context body. The session's recorded results remain readable after exit, but invoking through that session after exit raises RuntimeError.",
+      "tests": [
+        "/tests/test_feature.py::test_session_exit_preserves_results_and_propagates"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "This behavior adds no CLI option or command. CLI exit codes, command help output, and the behavior of CliRunner.invoke outside a session are unchanged.",
+      "tests": [
+        "/tests/test_feature.py::test_session_help_and_exit_codes_match_runner"
+      ]
+    }
+  ],
+  "gates_file": "evidence/runs/generation-1796293473034928700/01-testing-sessions/attempt-02/gates.json",
+  "duration_seconds": 508.563,
+  "gates": [
+    {
+      "mode": "nop",
+      "reward": 0.0,
+      "duration_seconds": 78.943,
+      "counts": {
+        "feature": {
+          "passed": 0,
+          "total": 5
+        },
+        "regression": {
+          "passed": 4,
+          "total": 4
+        }
+      }
+    },
+    {
+      "mode": "oracle",
+      "reward": 1.0,
+      "duration_seconds": 83.238,
+      "counts": {
+        "feature": {
+          "passed": 5,
+          "total": 5
+        },
+        "regression": {
+          "passed": 4,
+          "total": 4
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.8,
+      "duration_seconds": 87.616,
+      "counts": {
+        "feature": {
+          "passed": 4,
+          "total": 5
+        },
+        "regression": {
+          "passed": 4,
+          "total": 4
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.8,
+      "duration_seconds": 80.158,
+      "counts": {
+        "feature": {
+          "passed": 4,
+          "total": 5
+        },
+        "regression": {
+          "passed": 4,
+          "total": 4
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.4,
+      "duration_seconds": 77.192,
+      "counts": {
+        "feature": {
+          "passed": 2,
+          "total": 5
+        },
+        "regression": {
+          "passed": 4,
+          "total": 4
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.8,
+      "duration_seconds": 80.457,
+      "counts": {
+        "feature": {
+          "passed": 4,
+          "total": 5
+        },
+        "regression": {
+          "passed": 4,
+          "total": 4
+        }
+      }
+    }
+  ]
+}

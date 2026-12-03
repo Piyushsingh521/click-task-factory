@@ -1,0 +1,132 @@
+{
+  "slug": "completion-result-limit",
+  "axis": "completion",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "A ShellComplete subclass may set max_completions to a positive integer to limit the candidates returned by get_completions. The default is None, which retains the existing unlimited behavior.",
+      "tests": [
+        "/tests/test_feature.py::test_default_completion_is_unlimited",
+        "/tests/test_feature.py::test_command_completion_limit_preserves_order_and_items"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "When a limit is set, get_completions returns at most that many candidates, taking them in the order they would otherwise be returned. The limit applies uniformly to candidates from command and parameter completion.",
+      "tests": [
+        "/tests/test_feature.py::test_command_completion_limit_preserves_order_and_items",
+        "/tests/test_feature.py::test_parameter_completion_obeys_the_same_limit"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "Limiting candidates does not alter the contents or ordering of retained CompletionItem objects. With max_completions set to None, completion results are unchanged.",
+      "tests": [
+        "/tests/test_feature.py::test_default_completion_is_unlimited",
+        "/tests/test_feature.py::test_command_completion_limit_preserves_order_and_items",
+        "/tests/test_feature.py::test_parameter_completion_obeys_the_same_limit"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "A configured value other than None or a positive integer, including bool, raises ValueError from get_completions. During CLI completion, this configuration error produces no completion output and exit status 1.",
+      "tests": [
+        "/tests/test_feature.py::test_invalid_completion_limits_raise_value_error",
+        "/tests/test_feature.py::test_invalid_limit_cli_completion_has_no_output_and_exits_one"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "The signatures of existing completion functions and methods are unchanged. Completion callback and parameter-type exceptions retain their existing behavior.",
+      "tests": [
+        "/tests/test_feature.py::test_completion_signatures_and_callback_exceptions_are_unchanged"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "behavior": "Generated command help and --help behavior are unchanged.",
+      "tests": [
+        "/tests/test_feature.py::test_help_is_unchanged_by_completion_limit"
+      ]
+    }
+  ],
+  "gates_file": "evidence/runs/generation-1796299638719144200/01-completion/attempt-04/gates.json",
+  "duration_seconds": 372.76,
+  "gates": [
+    {
+      "mode": "nop",
+      "reward": 0.0,
+      "duration_seconds": 66.807,
+      "counts": {
+        "feature": {
+          "passed": 0,
+          "total": 7
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    {
+      "mode": "oracle",
+      "reward": 1.0,
+      "duration_seconds": 68.636,
+      "counts": {
+        "feature": {
+          "passed": 7,
+          "total": 7
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.7142857142857143,
+      "duration_seconds": 68.529,
+      "counts": {
+        "feature": {
+          "passed": 5,
+          "total": 7
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.8571428571428571,
+      "duration_seconds": 69.214,
+      "counts": {
+        "feature": {
+          "passed": 6,
+          "total": 7
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    {
+      "mode": "mutant",
+      "reward": 0.8571428571428571,
+      "duration_seconds": 68.158,
+      "counts": {
+        "feature": {
+          "passed": 6,
+          "total": 7
+        },
+        "regression": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    }
+  ]
+}

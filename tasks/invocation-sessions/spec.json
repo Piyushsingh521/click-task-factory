@@ -1,0 +1,94 @@
+{
+  "slug": "invocation-sessions",
+  "axis": "testing-sessions",
+  "title": "Track results across a CLI invocation session",
+  "objective": "Let tests group multiple CliRunner invocations into a scoped session and inspect their results together, while preserving the existing behavior of each invocation.",
+  "api": [
+    {
+      "owner": "click.testing.CliRunner",
+      "member": "session",
+      "signature": "session(self) -> CliSession",
+      "types": "Returns a CliSession context manager bound to this runner.",
+      "defaults": "No arguments or defaults.",
+      "exceptions": "Creating a session does not invoke a command. RuntimeError is raised if the returned session is entered more than once.",
+      "exit_codes": "Not applicable; this method does not invoke a CLI command.",
+      "help_behavior": "Unchanged; this method does not alter command help."
+    },
+    {
+      "owner": "click.testing.CliSession",
+      "member": "__enter__",
+      "signature": "__enter__(self) -> CliSession",
+      "types": "Returns the active session.",
+      "defaults": "No arguments or defaults.",
+      "exceptions": "Raises RuntimeError if the session has already been entered or has been exited.",
+      "exit_codes": "Not applicable; entering a session does not invoke a CLI command.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "click.testing.CliSession",
+      "member": "invoke",
+      "signature": "invoke(self, cli: Command, args: str | cabc.Sequence[str] | None = None, input: str | bytes | t.IO[t.Any] | None = None, env: cabc.Mapping[str, str | None] | None = None, catch_exceptions: bool | None = None, color: bool = False, **extra: t.Any) -> Result",
+      "types": "Accepts the same command, argument, input, environment, exception-catching, color, and extra keyword argument types as CliRunner.invoke; returns its Result.",
+      "defaults": "args=None, input=None, env=None, catch_exceptions=None, color=False; **extra is empty unless supplied. These defaults have the same meaning as for CliRunner.invoke.",
+      "exceptions": "Raises RuntimeError if called outside the active context. Otherwise preserves CliRunner.invoke exception behavior. A Result is added to the session only when invoke returns it; an exception propagated by invoke is not recorded.",
+      "exit_codes": "The returned Result has the same exit_code as the corresponding CliRunner.invoke call. Session tracking does not change command exit codes.",
+      "help_behavior": "Help output is captured in the Result exactly as for CliRunner.invoke; session tracking does not change help behavior."
+    },
+    {
+      "owner": "click.testing.CliSession",
+      "member": "results",
+      "signature": "results: tuple[Result, ...]",
+      "types": "Read-only tuple of Results returned by successful session.invoke calls, in invocation order.",
+      "defaults": "Empty tuple before any successful invocation.",
+      "exceptions": "Reading this property is permitted before, during, or after the session context and raises no session-state exception.",
+      "exit_codes": "Not applicable; reading results does not invoke a CLI command.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "click.testing.CliSession",
+      "member": "last_result",
+      "signature": "last_result: Result | None",
+      "types": "The most recently recorded Result, or None if no invocation has returned a Result.",
+      "defaults": "None before any successful invocation.",
+      "exceptions": "Reading this property is permitted before, during, or after the session context and raises no session-state exception.",
+      "exit_codes": "Not applicable; reading this property does not invoke a CLI command.",
+      "help_behavior": "Unchanged."
+    },
+    {
+      "owner": "click.testing.CliSession",
+      "member": "__exit__",
+      "signature": "__exit__(self, exc_type: type[BaseException] | None, exc_value: BaseException | None, traceback: TracebackType | None) -> bool",
+      "types": "Implements the context-manager exit protocol and returns False.",
+      "defaults": "Arguments are supplied by Python's context-manager protocol.",
+      "exceptions": "Does not suppress exceptions from the context body. After exit, further invoke calls raise RuntimeError; recorded results remain readable.",
+      "exit_codes": "Not applicable; exiting a session does not invoke a CLI command.",
+      "help_behavior": "Unchanged."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "behavior": "CliRunner.session() must provide a context manager whose active session is bound to the runner that created it. A session can be entered only once, and invoke is permitted only between successful entry and exit."
+    },
+    {
+      "id": "REQ-2",
+      "behavior": "Each active-session invoke call must use the same command invocation semantics as the bound runner's CliRunner.invoke, including argument handling, input, environment overrides, color, extra keyword arguments, exception catching, output capture, and Result contents."
+    },
+    {
+      "id": "REQ-3",
+      "behavior": "The session must record each Result returned by invoke in call order. Its results property returns an immutable tuple snapshot, and last_result returns the newest recorded Result or None when the session has recorded none. An invocation that raises rather than returning a Result must not add an entry."
+    },
+    {
+      "id": "REQ-4",
+      "behavior": "Leaving the session context must not suppress an exception raised in the context body. The session's recorded results remain readable after exit, but invoking through that session after exit raises RuntimeError."
+    },
+    {
+      "id": "REQ-5",
+      "behavior": "This behavior adds no CLI option or command. CLI exit codes, command help output, and the behavior of CliRunner.invoke outside a session are unchanged."
+    }
+  ],
+  "baseline_symbols": [
+    "src/click/testing.py::CliRunner.invoke",
+    "src/click/testing.py::Result"
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "nodeid": "/tests/test_feature.py::test_help_sections_constructor_signature_and_default",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_group_accepts_help_sections",
+    "requirements": [
+      "REQ-1"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_sections_preserve_order_and_duplicates",
+    "requirements": [
+      "REQ-2"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_sections_follow_options_and_precede_epilog",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_sections_render_without_user_options_arguments_or_epilog",
+    "requirements": [
+      "REQ-3"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_sections_wrap_at_active_help_width",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_sections_empty_body_displays_heading_without_body_text",
+    "requirements": [
+      "REQ-4"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_empty_help_sections_preserve_default_output",
+    "requirements": [
+      "REQ-5"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_sections_preserve_help_and_usage_error_statuses",
+    "requirements": [
+      "REQ-6"
+    ]
+  },
+  {
+    "nodeid": "/tests/test_feature.py::test_help_sections_do_not_change_help_option_behavior",
+    "requirements": [
+      "REQ-7"
+    ]
+  }
+]
