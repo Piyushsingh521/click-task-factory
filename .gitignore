@@ -1,7 +1,16 @@
 /vendor/
 /evidence/runs/
+/evidence/manual_*/
 /problem statement/
 rejected/**/upstream.tar
 .env
+.env.*
+!.env.example
+.venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.harbor/
+*.log
+.DS_Store
+Thumbs.db
