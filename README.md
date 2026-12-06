@@ -146,19 +146,29 @@ harbor run -p tasks/conditional-option-requirements -a oracle -k 1 -o evidence/m
 
 The factory separates **candidate generation**, **anti-leakage packaging**, and **execution-backed acceptance** into strict sequential stages with stage-level retry caching (`factory/__main__.py`):
 
-```mermaid
-flowchart LR
-    A["1. Repo Indexer<br/>(AST + Baseline)"] --> B["2. Spec Generator<br/>(spec.json + instruction.md)"]
-    B --> C["3. Test Author<br/>(Blind to patch)"]
-    B --> D["4. Oracle Implementer<br/>(Blind to tests)"]
-    D --> E["5. Mutator<br/>(2-4 broken patches)"]
-    C --> F["6. Harbor Packager<br/>(schema 1.4 + upstream.tar)"]
-    D --> F
-    E --> G["7. Harbor Gates<br/>(lint + nop + oracle + mutants)"]
-    F --> G
-    G -->|Pass| H["Accepted<br/>tasks/<slug>/"]
-    G -->|Fail + Retry| B
-    G -->|Exhausted| I["Rejected<br/>rejected/<run>/"]
+```text
+[1. Repo Indexer] ──> [2. Spec Generator]
+ (AST + Baseline)      (spec.json + instruction.md)
+                              │
+               ┌──────────────┴──────────────┐
+               ▼                             ▼
+      [3. Test Author]             [4. Oracle Implementer]
+     (Blind to patch)                 (Blind to tests)
+               │                             │
+               │                             ├──> [5. Mutator]
+               │                             │    (2-4 broken patches)
+               ▼                             ▼         │
+              [6. Harbor Packager] <─────────┘         │
+              (schema 1.4 + upstream.tar)              │
+                              │                        │
+                              ▼                        ▼
+                    [7. Harbor Gates] <────────────────┘
+                    (lint + nop + oracle + mutants)
+                              │
+            ┌─────────────────┼─────────────────┐
+            ▼                 ▼                 ▼
+        [Accepted]      [Fail + Retry]     [Exhausted]
+      tasks/{slug}/    (cached stages)    rejected/{run}/
 ```
 
 ### Stage-by-Stage Breakdown
